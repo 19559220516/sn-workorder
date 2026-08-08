@@ -1,0 +1,64 @@
+<!-- pages/contacts/contacts.wxml - 通讯录（小米风格） -->
+<navigation-bar title="通讯录" back="{{true}}" color="white" background="#1677FF"></navigation-bar>
+
+<view class="contacts-page">
+
+  <!-- 搜索栏 -->
+  <view class="search-wrap">
+    <view class="search-bar">
+      <text class="search-icon-text">🔍</text>
+      <input class="search-input" placeholder="搜索联系人" value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+      <view class="search-clear" wx:if="{{keyword}}" bindtap="onClear">
+        <text class="clear-icon">×</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系人列表 -->
+  <view class="contact-list">
+    <block wx:for="{{groupList}}" wx:for-item="group" wx:key="letter">
+      <!-- 分组标题 -->
+      <view class="group-title" id="group-{{group.letter}}">{{group.letter}}</view>
+      <!-- 联系人卡片网格 -->
+      <view class="contact-grid">
+        <view class="contact-card" wx:for="{{group.list}}" wx:for-item="user" wx:key="id" bindtap="makeCall" data-phone="{{user.phone}}">
+          <view class="card-avatar">
+            <image class="card-avatar-img" wx:if="{{user.avatar}}" src="{{user.avatar}}" mode="aspectFill"></image>
+            <view class="card-avatar-text" wx:else>{{user.name ? user.name[0] : '?'}}</view>
+            <view class="card-status {{user.user_status === 'online' ? 'card-online' : 'card-offline'}}"></view>
+          </view>
+          <view class="card-name">{{user.name || '未命名'}}</view>
+          <view class="card-phone">{{user.phone || '未填写电话'}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{groupList.length === 0 && !loading}}">
+      <text class="empty-text">暂无联系人</text>
+    </view>
+  </view>
+
+  <!-- 右侧字母索引 -->
+  <view class="alphabet-bar"
+    catchtouchstart="onAlphabetTouch"
+    catchtouchmove="onAlphabetMove"
+    catchtouchend="onAlphabetEnd"
+    catchtouchcancel="onAlphabetEnd">
+    <view class="alphabet-item {{currentLetter === item ? 'alphabet-active' : ''}}"
+      wx:for="{{alphabet}}"
+      wx:key="*this"
+      data-letter="{{item}}">{{item}}</view>
+  </view>
+
+  <!-- 字母提示气泡 -->
+  <view class="letter-tip" wx:if="{{showLetterTip}}">
+    <text class="letter-tip-text">{{currentLetter}}</text>
+  </view>
+
+  <!-- 右下角加号按钮 -->
+  <view class="fab-add" bindtap="onAddUser">
+    <text class="fab-icon">+</text>
+  </view>
+
+</view>

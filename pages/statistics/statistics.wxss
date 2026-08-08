@@ -1,0 +1,149 @@
+/* pages/statistics/statistics.wxss */
+
+.stat-body {
+  background: var(--bg-main);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.stat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 20rpx 24rpx 8rpx;
+  background: var(--bg-main);
+}
+
+.stat-cards {
+  padding: 0 24rpx;
+}
+
+.stat-overview {
+  display: flex;
+}
+.stat-num-item {
+  flex: 1;
+  text-align: center;
+}
+.stat-num {
+  font-size: 48rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+  display: block;
+}
+.stat-num.primary { color: var(--primary); }
+.stat-num.success { color: var(--success); }
+.stat-num.warning { color: var(--warning); }
+.stat-num.danger  { color: var(--danger); }
+.stat-num-label {
+  font-size: 22rpx;
+  color: var(--text-hint);
+}
+
+.filter-tag.flex-1.active {
+  background: var(--primary);
+  color: var(--text-white);
+}
+
+/* 分段控件：全员/个人切换 */
+.segmented-control {
+  display: flex;
+  margin-bottom: 16rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+  border: 2rpx solid var(--primary);
+}
+
+.seg-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  background: #fff;
+  transition: background 0.2s;
+}
+
+.seg-item.seg-active {
+  background: var(--primary);
+}
+
+.seg-text {
+  font-size: 26rpx;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.seg-active .seg-text {
+  color: #fff;
+  font-weight: 600;
+}
+
+.type-bar-row {
+  margin-bottom: 24rpx;
+}
+.bar-bg {
+  height: 16rpx;
+  background: var(--bg-input);
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.5s ease;
+}
+
+.chart-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+.chart-placeholder { padding-top: 20rpx; }
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 200rpx;
+  padding-bottom: 8rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+.chart-bar {
+  width: 44rpx;
+  background: var(--primary);
+  border-radius: 8rpx 8rpx 0 0;
+  display: flex;
+  justify-content: center;
+  min-height: 8rpx;
+}
+.chart-value {
+  font-size: 18rpx;
+  color: var(--primary);
+  margin-top: -24rpx;
+}
+.chart-labels {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 12rpx;
+}
+.chart-label {
+  font-size: 20rpx;
+  color: var(--text-hint);
+  width: 44rpx;
+  text-align: center;
+}
+
+/* 服务金额汇总 */
+.amount-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0 8rpx;
+}
+.amount-main {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #DC2626;
+  letter-spacing: 2rpx;
+}
+.amount-sub {
+  font-size: 22rpx;
+  color: var(--text-hint);
+  margin-top: 8rpx;
+}

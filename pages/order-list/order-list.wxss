@@ -1,0 +1,219 @@
+/* pages/order-list/order-list.wxss - 工单列表 */
+
+.list-page {
+  height: 100vh;
+  background: #F5F7FA;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 固定工具栏 */
+.list-toolbar {
+  flex-shrink: 0;
+  padding: 20rpx 24rpx 0;
+  background: #F5F7FA;
+}
+
+/* 可滚动内容区 */
+.list-scroll {
+  flex: 1;
+  height: 0;
+  overflow-y: auto;
+  padding: 0 24rpx;
+  padding-bottom: 180rpx;
+}
+
+/* 搜索栏背景更浅 */
+.list-page .search-input-wrap {
+  background: #F0F2F5;
+}
+
+/* 筛选行（picker样式） */
+.filter-row {
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  margin-bottom: 16rpx;
+  gap: 16rpx;
+}
+
+.filter-label {
+  font-size: 26rpx;
+  color: #6B7280;
+  white-space: nowrap;
+  flex-shrink: 0;
+  width: 72rpx;
+}
+
+.filter-picker {
+  flex: 1;
+}
+
+.picker-display {
+  padding: 14rpx 28rpx;
+  background: #FFF;
+  border: 1rpx solid #E5E7EB;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #1F2937;
+  text-align: center;
+  position: relative;
+}
+
+.picker-placeholder {
+  color: #9CA3AF;
+}
+
+.picker-display::after {
+  content: ' ▾';
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+/* 筛选标签横向滚动 */
+.filter-scroll {
+  white-space: nowrap;
+  margin-bottom: 16rpx;
+  padding-bottom: 4rpx;
+}
+.filter-scroll .filter-tag {
+  display: inline-block;
+  margin-right: 16rpx;
+  padding: 14rpx 32rpx;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  background: #FFF;
+  color: #4B5563;
+  border: 1rpx solid #E5E7EB;
+  white-space: nowrap;
+}
+.filter-scroll .filter-tag.active {
+  background: #3B82F6;
+  color: #FFF;
+  border-color: #3B82F6;
+}
+
+/* 工单类型标签 */
+.type-tag {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+.type-repair { background: #FEF3C7; color: #D97706; }
+.type-install { background: #DBEAFE; color: #2563EB; }
+.type-maintain { background: #D1FAE5; color: #059669; }
+.type-inspect { background: #EDE9FE; color: #7C3AED; }
+.type-other { background: #F3F4F6; color: #6B7280; }
+
+/* 工单卡片 */
+.order-card {
+  background: #FFF;
+  border-radius: 20rpx;
+  padding: 28rpx 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  transition: all 0.15s;
+}
+.order-card:active {
+  background: #F9FAFB;
+  transform: scale(0.99);
+}
+
+/* 卡片标题行 */
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+.card-title-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 420rpx;
+}
+
+/* 卡片信息行 */
+.card-info {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #4B5563;
+  margin-bottom: 10rpx;
+}
+.info-label {
+  color: #9CA3AF;
+  margin-right: 8rpx;
+}
+.info-main {
+  color: #4B5563;
+  margin-right: 12rpx;
+}
+
+/* 底部行 */
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+  color: #9CA3AF;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F3F4F6;
+}
+.card-date {
+  color: #9CA3AF;
+}
+
+/* 状态徽章（调整大小适配新卡片） */
+.status-badge {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.status-pending { background: #FFF7E6; color: #D97706; }
+.status-processing { background: #E6F7FF; color: #0078D4; }
+.status-completed { background: #F0FFF4; color: #059669; }
+.status-cancelled { background: #FEF2F2; color: #DC2626; }
+.status-transferred { background: #F5F3FF; color: #7C3AED; }
+
+/* 底部FAB */
+.fab-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(140rpx + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  z-index: 100;
+}
+.fab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 22rpx 48rpx;
+  background: #3B82F6;
+  border-radius: 48rpx;
+  box-shadow: 0 8rpx 24rpx rgba(59,130,246,0.35);
+}
+.fab-icon {
+  font-size: 36rpx;
+  color: #FFF;
+  font-weight: 600;
+  line-height: 1;
+}
+.fab-text {
+  font-size: 30rpx;
+  color: #FFF;
+  font-weight: 500;
+}
+.fab-wrap:active .fab-btn {
+  transform: scale(0.96);
+  background: #2563EB;
+}

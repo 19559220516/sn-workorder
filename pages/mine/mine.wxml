@@ -1,0 +1,125 @@
+<!-- pages/mine/mine.wxml -->
+<navigation-bar title="我的" color="white" background="#1677FF"></navigation-bar>
+
+<view class="mine-page">
+<scroll-view class="scroll-body" scroll-y enhanced>
+  <!-- 用户信息卡片 -->
+  <view class="card user-card">
+    <view class="card-row">
+      <image class="user-avatar-img" wx:if="{{displayAvatar}}" src="{{displayAvatar}}" mode="aspectFill" binderror="onAvatarError" bindload="onAvatarLoad"></image>
+      <view class="user-avatar" wx:else>{{userInfo.name ? userInfo.name[0] : 'U'}}</view>
+      <view class="flex-col">
+        <text class="user-name">{{userInfo.name || '未实名'}}</text>
+        <text class="user-phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
+        <text class="user-phone" wx:else style="opacity:0.5">请完善资料</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 工单概览 -->
+  <view class="card overview-grid" style="padding-top:0">
+    <view class="overview-item" data-status="pending" bindtap="goOrderList">
+      <view class="overview-num pending">{{stats.pending || 0}}</view>
+      <view class="overview-label">待处理</view>
+    </view>
+    <view class="overview-item" data-status="processing" bindtap="goOrderList">
+      <view class="overview-num processing">{{stats.processing || 0}}</view>
+      <view class="overview-label">处理中</view>
+    </view>
+    <view class="overview-item" data-status="completed" bindtap="goOrderList">
+      <view class="overview-num completed">{{stats.completed || 0}}</view>
+      <view class="overview-label">已完成</view>
+    </view>
+    <view class="overview-item" bindtap="goOrderList">
+      <view class="overview-num total">{{stats.total || 0}}</view>
+      <view class="overview-label">全部工单</view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card menu-card">
+    <view class="menu-item" bindtap="goContacts">
+      <view class="menu-item-left">
+        <view class="menu-icon menu-icon-contacts">👥</view>
+        <text>通讯录</text>
+      </view>
+      <view class="menu-item-right">
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="showEditProfile">
+      <view class="menu-item-left">
+        <view class="menu-icon menu-icon-edit">✎</view>
+        <text>编辑资料</text>
+      </view>
+      <view class="menu-item-right">
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="clearCache">
+      <view class="menu-item-left">
+        <view class="menu-icon menu-icon-cache">⚡</view>
+        <text>清理缓存</text>
+      </view>
+      <view class="menu-item-right">
+        <text style="font-size:24rpx;color:var(--text-hint);">{{cacheSize}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="showAbout">
+      <view class="menu-item-left">
+        <view class="menu-icon menu-icon-about">ℹ</view>
+        <text>关于系统</text>
+      </view>
+      <view class="menu-item-right">
+        <text style="font-size:22rpx;color:var(--text-hint);margin-right:8rpx;">v{{version}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-area">
+    <button class="btn-lg logout-btn" bindtap="logout">退出登录</button>
+  </view>
+</scroll-view>
+</view>
+
+<!-- 编辑资料弹窗（移出 scroll-view，避免 fixed 定位异常白屏） -->
+<view wx:if="{{showEditModal}}">
+  <view class="modal-mask" bindtap="hideEditModal" catchtouchmove="{{noop}}"></view>
+  <view class="modal-popup modal-show">
+    <view class="modal-header">
+      <text class="modal-title">编辑资料</text>
+      <view class="modal-close" bindtap="hideEditModal">×</view>
+    </view>
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="form-label">头像</text>
+        <view class="avatar-edit-area" bindtap="chooseAvatar">
+          <image class="avatar-preview-img" wx:if="{{editForm.avatar}}" src="{{editFormAvatarUrl}}" mode="aspectFill" binderror="onEditAvatarError"></image>
+          <view class="avatar-preview-text" wx:else>{{editForm.name ? editForm.name[0] : 'U'}}</view>
+          <view class="avatar-edit-mask" wx:if="{{avatarUploading}}">
+            <text>上传中...</text>
+          </view>
+          <text class="avatar-edit-tip" wx:if="{{!avatarUploading}}">点击更换</text>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input class="form-input" value="{{editForm.name}}" bindinput="onEditName" placeholder="真实姓名" maxlength="20"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label">电话</text>
+        <input class="form-input" value="{{editForm.phone}}" bindinput="onEditPhone" type="number" placeholder="手机号码" maxlength="11"/>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <view class="btn btn-cancel" bindtap="hideEditModal">取消</view>
+      <view class="btn btn-save" bindtap="saveProfile">保存</view>
+    </view>
+  </view>
+</view>
+<wxs module="noop">
+  module.exports = function(){}
+</wxs>

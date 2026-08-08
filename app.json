@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/workbench/workbench",
+    "pages/customer-list/customer-list",
+    "pages/customer-form/customer-form",
+    "pages/customer-detail/customer-detail",
+    "pages/order-list/order-list",
+    "pages/order-form/order-form",
+    "pages/order-detail/order-detail",
+    "pages/statistics/statistics",
+    "pages/messages/messages",
+    "pages/mine/mine",
+    "pages/contacts/contacts"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#3B82F6",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/workbench/workbench", "text": "工作台" },
+      { "pagePath": "pages/customer-list/customer-list", "text": "客户" },
+      { "pagePath": "pages/order-list/order-list", "text": "工单" },
+      { "pagePath": "pages/statistics/statistics", "text": "统计" },
+      { "pagePath": "pages/messages/messages", "text": "消息" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

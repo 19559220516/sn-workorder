@@ -1,0 +1,163 @@
+<!-- pages/order-detail/order-detail.wxml - 工单详情 -->
+<navigation-bar title="工单详情" back="{{true}}"></navigation-bar>
+<view class="detail-page">
+  <!-- 信息卡片 -->
+  <view class="page-body">
+    <view class="card">
+      <view class="flex-between mb-20">
+        <text class="text-xl text-bold">{{order.title || '工单#' + order.id}}</text>
+        <text class="status-badge status-{{order.status}}">{{statusMap[order.status]}}</text>
+      </view>
+      <view class="flex-between text-sm mb-8">
+        <text class="text-secondary">工单号: {{order.billing_id || order.id}}</text>
+        <text class="tag tag-{{order.priority === 'high' ? 'orange' : order.priority === 'medium' ? 'blue' : 'gray'}}">
+          {{order.priority === 'high' ? '高' : order.priority === 'medium' ? '中' : '低'}}优先级
+        </text>
+      </view>
+
+      <view class="info-grid mt-20">
+        <view class="info-item">
+          <text class="info-label">客户名称</text>
+          <text class="info-value">{{order.customer_name || '-'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">工单类型</text>
+          <text class="info-value">{{order.type || '维修'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">负责人</text>
+          <text class="info-value" wx:if="{{order.assigned_to}}">
+            <text class="online-dot {{assignedOnline ? 'online' : 'offline'}}"></text>{{order.assigned_to}}
+          </text>
+          <text class="info-value" wx:else>-</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">费用(元)</text>
+          <text class="info-value">{{order.cost || '-'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">维护商</text>
+          <text class="info-value">{{order.vendor_name || '-'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">创建时间</text>
+          <text class="info-value">{{order._createdAt}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{order.description}}" class="mt-20">
+        <text class="info-label">工单描述</text>
+        <text class="info-value mt-8" style="display:block;line-height:1.6">{{order.description}}</text>
+      </view>
+
+      <!-- 工单图片 -->
+      <view wx:if="{{order.imageList && order.imageList.length > 0}}" class="mt-20">
+        <text class="info-label">工单图片</text>
+        <view class="tl-images" style="margin-top:12rpx">
+          <image
+            wx:for="{{order.imageList}}" wx:key="idx"
+            wx:for-index="idx"
+            src="{{img}}"
+            class="tl-img"
+            mode="aspectFill"
+            bindtap="previewOrderImage" data-idx="{{idx}}"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="order-actions">
+      <button class="btn btn-primary flex-1" bindtap="showStatusModal">更新状态</button>
+      <button class="btn btn-outline flex-1" bindtap="showRecordModal">添加记录</button>
+      <button wx:if="{{order.customer_id}}" class="btn btn-ghost" style="padding:0;font-size:24rpx" bindtap="goCustomerDetail">查看客户 →</button>
+    </view>
+
+    <!-- 跟进记录 -->
+    <view class="card" wx:if="{{records.length > 0}}">
+      <text class="card-title">跟进记录</text>
+      <view class="timeline">
+        <view class="timeline-item" wx:for="{{records}}" wx:key="id">
+          <view class="timeline-dot {{item.created_by === order.assigned_to ? '' : 'gray'}}"></view>
+          <view class="timeline-content">
+            <view class="tl-header">
+              <text class="tl-author">{{item.created_by}}</text>
+              <text class="tl-time">{{item._createdAt}}</text>
+            </view>
+            <text class="tl-body">{{item.content}}</text>
+            <view class="tl-images" wx:if="{{item.imageList && item.imageList.length > 0}}">
+              <image
+                wx:for="{{item.imageList}}" wx:key="idx"
+                wx:for-index="idx"
+                src="{{img}}"
+                class="tl-img"
+                mode="aspectFill"
+                bindtap="previewRecordImage" data-record-idx="{{index}}" data-img-idx="{{idx}}"
+              />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 编辑按钮 -->
+    <view class="form-footer">
+      <button class="btn btn-outline" bindtap="goEdit">编辑工单</button>
+      <button class="btn btn-primary" bindtap="showTransferModal">转交工单</button>
+    </view>
+  </view>
+</view>
+
+<!-- 状态修改弹窗 -->
+<view class="modal-mask" wx:if="{{showStatus}}" bindtap="hideStatusModal">
+  <view class="modal-sheet" catchtap="noop">
+    <text class="text-lg text-bold" style="display:block;text-align:center;padding:32rpx 0 20rpx">修改工单状态</text>
+    <view class="modal-option" bindtap="changeStatus" data-status="pending">
+      <text class="wb-oi-dot pending" style="display:inline-block;vertical-align:middle;margin-right:12rpx"></text>
+      <text>待处理</text>
+    </view>
+    <view class="modal-option" bindtap="changeStatus" data-status="processing">
+      <text class="wb-oi-dot processing" style="display:inline-block;vertical-align:middle;margin-right:12rpx"></text>
+      <text>处理中</text>
+    </view>
+    <view class="modal-option" bindtap="changeStatus" data-status="completed">
+      <text class="wb-oi-dot completed" style="display:inline-block;vertical-align:middle;margin-right:12rpx"></text>
+      <text>已完成</text>
+    </view>
+    <view class="modal-option" bindtap="changeStatus" data-status="cancelled">
+      <text class="wb-oi-dot cancelled" style="display:inline-block;vertical-align:middle;margin-right:12rpx"></text>
+      <text>已取消</text>
+    </view>
+    <view class="modal-option" style="color:var(--text-hint)" bindtap="hideStatusModal">取消</view>
+  </view>
+</view>
+
+<!-- 跟进记录弹窗 -->
+<view class="modal-mask" wx:if="{{showRecord}}" bindtap="hideRecordModal">
+  <view class="modal-sheet" catchtap="noop">
+    <text class="text-lg text-bold" style="display:block;text-align:center;padding:32rpx 0 20rpx">添加跟进记录</text>
+    <textarea class="form-textarea" placeholder="请输入跟进内容..." value="{{recordContent}}" bindinput="onRecordInput" maxlength="500"></textarea>
+    <view class="flex-wrap mt-16" style="gap:12rpx">
+      <image wx:for="{{recordImages}}" wx:key="*this" src="{{item}}" style="width:120rpx;height:120rpx;border-radius:8rpx" mode="aspectFill" bindtap="removeImage" data-idx="{{index}}"></image>
+      <view wx:if="{{recordImages.length < 6}}" class="flex-center" style="width:120rpx;height:120rpx;border:2rpx dashed var(--border-color);border-radius:8rpx" bindtap="chooseImage">
+        <text style="font-size:44rpx;color:var(--text-hint)">+</text>
+      </view>
+    </view>
+    <button class="btn btn-primary btn-block mt-24" bindtap="submitRecord" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '提交记录'}}
+    </button>
+  </view>
+</view>
+
+<!-- 转交弹窗（简化） -->
+<view class="modal-mask" wx:if="{{showTransfer}}" bindtap="hideTransferModal">
+  <view class="modal-sheet" catchtap="noop">
+    <text class="text-lg text-bold" style="display:block;text-align:center;padding:32rpx 0 20rpx">选择转交人</text>
+    <view class="modal-option" wx:for="{{transferUsers}}" wx:key="name" bindtap="confirmTransfer" data-name="{{item.name}}">
+      <text class="online-dot {{item.user_status === 'online' ? 'online' : 'offline'}}"></text>
+      {{item.name}}
+      <text class="text-xs text-hint" style="margin-left:8rpx">({{item.user_status === 'online' ? '在线' : '离线'}})</text>
+    </view>
+    <view class="modal-option" style="color:var(--text-hint)" bindtap="hideTransferModal">取消</view>
+  </view>
+</view>

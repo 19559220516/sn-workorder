@@ -1,0 +1,86 @@
+<!-- pages/order-form/order-form.wxml - 新建/编辑工单 -->
+<navigation-bar title="{{isEdit ? '编辑工单' : '新建工单'}}" back="{{true}}"></navigation-bar>
+<view class="page-container">
+  <!-- 可滚动表单内容 -->
+  <view class="page-body">
+    <view class="card">
+      <view class="form-section-title">基本信息</view>
+
+      <view class="form-group">
+        <view class="form-label"><text class="required">*</text>客户名称</view>
+        <picker class="form-picker" mode="selector" range="{{customerList}}" range-key="name" value="{{customerIndex}}" bindchange="onCustomerChange">
+          <view class="picker-value {{form.customerName ? '' : 'placeholder'}}">
+            {{form.customerName || '请选择客户'}}
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label"><text class="required">*</text>工单标题</view>
+        <input class="form-input" placeholder="请输入工单标题" value="{{form.title}}" bindinput="onInput" data-field="title" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">工单类型</view>
+        <picker class="form-picker" mode="selector" range="{{typeOptions}}" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view class="picker-value">
+            {{typeOptions[typeIndex]}}
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">优先级</view>
+        <picker class="form-picker" mode="selector" range="{{priorityOptions}}" value="{{priorityIndex}}" bindchange="onPriorityChange">
+          <view class="picker-value">
+            {{priorityOptions[priorityIndex]}}
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">负责人</view>
+        <input class="form-input" placeholder="请输入负责人" value="{{form.assignedTo}}" bindinput="onInput" data-field="assignedTo" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">维护商</view>
+        <input class="form-input" placeholder="请输入维护商名称" value="{{form.vendorName}}" bindinput="onInput" data-field="vendorName" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">费用(元)</view>
+        <input class="form-input" type="digit" placeholder="请输入费用" value="{{form.cost}}" bindinput="onInput" data-field="cost" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">工单描述</view>
+        <textarea class="form-textarea" placeholder="请详细描述工单内容..." value="{{form.description}}" bindinput="onInput" data-field="description" />
+      </view>
+
+      <!-- 图片上传模块 -->
+      <view class="form-group">
+        <view class="form-label">工单图片</view>
+        <view class="image-upload-area">
+          <view class="image-item" wx:for="{{imageList}}" wx:key="index">
+            <image class="preview-img" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" />
+            <view class="img-del" bindtap="removeImage" data-index="{{index}}">×</view>
+          </view>
+          <view class="image-add-btn" bindtap="chooseImage" wx:if="{{imageList.length < 9}}">
+            <text class="add-icon">+</text>
+            <text class="add-text">添加图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="form-footer">
+    <button class="btn btn-outline" bindtap="onCancel">取消</button>
+    <button class="btn btn-primary" bindtap="onSubmit">{{isEdit ? '保存修改' : '创建工单'}}</button>
+  </view>
+</view>

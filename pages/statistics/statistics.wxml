@@ -1,0 +1,85 @@
+<!-- pages/statistics/statistics.wxml - 统计看板 -->
+<navigation-bar title="统计" back="{{false}}" background="#F3F4F6" color="#1F2937" homeButton="{{false}}"></navigation-bar>
+<view class="stat-body">
+  <!-- 工具栏 -->
+  <view class="stat-toolbar">
+    <view class="segmented-control">
+      <view class="seg-item {{viewType === 'all' ? 'seg-active' : ''}}" bindtap="switchView" data-type="all">
+        <text class="seg-text">全员统计</text>
+      </view>
+      <view class="seg-item {{viewType === 'personal' ? 'seg-active' : ''}}" bindtap="switchView" data-type="personal">
+        <text class="seg-text">个人统计</text>
+      </view>
+    </view>
+
+    <view class="filter-tags" style="margin-bottom:4rpx">
+      <view class="filter-tag {{timeRange === 'week' ? 'active' : ''}}" bindtap="setTimeRange" data-range="week">本周</view>
+      <view class="filter-tag {{timeRange === 'month' ? 'active' : ''}}" bindtap="setTimeRange" data-range="month">本月</view>
+      <view class="filter-tag {{timeRange === 'quarter' ? 'active' : ''}}" bindtap="setTimeRange" data-range="quarter">本季度</view>
+      <view class="filter-tag flex-1" style="text-align:right;border:none;background:transparent;justify-content:flex-end;padding:10rpx 0" bindtap="doExport">📊 导出报表</view>
+    </view>
+  </view>
+
+  <view class="stat-cards">
+    <!-- 核心指标 -->
+    <view class="card">
+      <text class="card-title">核心指标</text>
+      <view class="stat-overview">
+        <view class="stat-num-item">
+          <text class="stat-num primary">{{stats.total}}</text>
+          <text class="stat-num-label">总工单</text>
+        </view>
+        <view class="stat-num-item">
+          <text class="stat-num success">{{stats.completed}}</text>
+          <text class="stat-num-label">已完成</text>
+        </view>
+        <view class="stat-num-item">
+          <text class="stat-num warning">{{stats.pending}}</text>
+          <text class="stat-num-label">待处理</text>
+        </view>
+        <view class="stat-num-item">
+          <text class="stat-num danger">{{stats.processing}}</text>
+          <text class="stat-num-label">处理中</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 趋势图 -->
+    <view class="card" wx:if="{{trendData.length > 0}}">
+      <text class="card-title">{{trendTitle}}</text>
+      <scroll-view scroll-x="{{trendData.length > 7}}" class="chart-scroll">
+        <view class="chart-placeholder" style="min-width:{{trendData.length > 7 ? trendData.length * 60 + 'rpx' : '100%'}}">
+          <view class="chart-bars">
+            <view class="chart-bar" wx:for="{{trendData}}" wx:key="label" style="height:{{item.height}}rpx;width:{{trendData.length > 7 ? '36rpx' : '44rpx'}}">
+              <text class="chart-value">{{item.count > 0 ? item.count : ''}}</text>
+            </view>
+          </view>
+          <view class="chart-labels">
+            <text class="chart-label" wx:for="{{trendData}}" wx:key="label" style="width:{{trendData.length > 7 ? '36rpx' : '44rpx'}}">{{item.label}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 服务金额汇总 -->
+    <view class="card">
+      <text class="card-title">服务金额汇总</text>
+      <view class="amount-box">
+        <text class="amount-main">¥{{totalAmount}}</text>
+        <text class="amount-sub">当前筛选范围内所有工单服务金额合计</text>
+      </view>
+    </view>
+
+    <!-- 类型分布 -->
+    <view class="card" wx:if="{{typeStats.length > 0}}">
+      <text class="card-title">类型分布</text>
+      <view class="type-bar-row flex-between" wx:for="{{typeStats}}" wx:key="name">
+        <text class="text-sm" style="width:120rpx">{{item.name}}</text>
+        <view class="bar-bg" style="flex:1;margin:0 20rpx">
+          <view class="bar-fill" style="width:{{item.percent || 0}}%;background:{{item.color || '#3B82F6'}}"></view>
+        </view>
+        <text class="text-sm text-bold" style="width:60rpx;text-align:right">{{item.count}}</text>
+      </view>
+    </view>
+  </view>
+</view>

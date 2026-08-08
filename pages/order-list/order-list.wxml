@@ -1,0 +1,84 @@
+<!-- pages/order-list/order-list.wxml - 工单列表 -->
+<navigation-bar title="工单管理" back="{{false}}" background="#F3F4F6" color="#1F2937" homeButton="{{false}}"></navigation-bar>
+<view class="list-page">
+  <!-- 固定工具栏：搜索栏 + 筛选 -->
+  <view class="list-toolbar">
+    <view class="search-bar">
+      <view class="search-input-wrap">
+        <text class="search-icon">🔍</text>
+        <input
+          placeholder="搜索工单标题 / 客户名称 / 维护商..."
+          value="{{searchKey}}"
+          bindinput="onSearchInput"
+          confirm-type="search"
+        />
+        <text wx:if="{{searchKey}}" class="search-clear" bindtap="onClearSearch">✕</text>
+      </view>
+    </view>
+
+    <!-- 状态筛选 -->
+    <view class="filter-row">
+      <text class="filter-label">状态</text>
+      <picker class="filter-picker" mode="selector" range="{{statusOptions}}" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="picker-display {{filterStatus?'':'picker-placeholder'}}">{{statusOptions[statusIndex]}}</view>
+      </picker>
+    </view>
+
+    <!-- 类型筛选 -->
+    <view class="filter-row">
+      <text class="filter-label">类型</text>
+      <picker class="filter-picker" mode="selector" range="{{typeOptions}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-display {{filterType?'':'picker-placeholder'}}">{{typeOptions[typeIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 可滚动内容：工单卡片列表 -->
+  <view class="list-scroll">
+    <view wx:if="{{filteredList.length > 0}}">
+      <view
+        class="order-card card"
+        wx:for="{{filteredList}}"
+        wx:key="id"
+        bindtap="goDetail"
+        data-id="{{item.id}}"
+      >
+        <!-- 标题行 -->
+        <view class="card-head">
+          <text class="card-title-text">{{item.title || '工单#' + item.id}}</text>
+          <text class="status-badge status-{{item.status}}">{{statusMap[item.status] || item.status}}</text>
+        </view>
+        <!-- 客户+类型 -->
+        <view class="card-info">
+          <text class="info-main">{{item.customer_name || '未关联客户'}}</text>
+          <text wx:if="{{item.type}}" class="type-tag {{typeClassMap[item.type]}}">{{item.type}}</text>
+        </view>
+        <!-- 维护商 -->
+        <view class="card-info" wx:if="{{item.vendor_name}}">
+          <text class="info-label">维护商：</text>
+          <text class="info-main">{{item.vendor_name}}</text>
+        </view>
+        <!-- 底部行 -->
+        <view class="card-foot">
+          <text>工单号：{{item.billing_id || item.id}}</text>
+          <text class="card-date">{{item._createdAt}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredList.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无工单</text>
+      <text class="empty-sub">点击下方按钮新建工单</text>
+    </view>
+  </view>
+
+  <!-- 底部新增按钮 -->
+  <view class="fab-wrap" bindtap="goNewOrder">
+    <view class="fab-btn">
+      <text class="fab-icon">+</text>
+      <text class="fab-text">新增工单</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,137 @@
+<!-- pages/messages/messages.wxml - 消息中心 -->
+<navigation-bar title="消息中心" back="{{false}}" background="#F3F4F6" color="#1F2937" homeButton="{{false}}"></navigation-bar>
+
+
+<view class="page-container">
+  <!-- 固定顶部操作栏 -->
+  <view class="msg-toolbar">
+    <view class="msg-toolbar-left">
+      <text wx:if="{{unreadCount > 0}}" class="msg-badge">{{unreadCount}} 条未读</text>
+      <text wx:else class="msg-badge-empty">全部已读</text>
+    </view>
+    <view class="msg-toolbar-right">
+      <view class="msg-filter-btn {{filterActive ? 'active' : ''}}" bindtap="toggleFilter">
+        <text class="msg-filter-icon">🔽</text>
+        <text>筛选</text>
+      </view>
+      <view class="msg-read-all" bindtap="markAllRead" wx:if="{{unreadCount > 0}}">
+        <text>全部已读</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 可滚动消息列表 -->
+  <view class="msg-scroll">
+    <view wx:if="{{messages.length > 0}}" class="msg-list">
+      <view
+        class="msg-card"
+        wx:for="{{messages}}"
+        wx:key="id"
+        bindtap="goDetail"
+        data-id="{{item.id}}"
+        data-order-id="{{item.order_id}}"
+        data-is-read="{{item.is_read}}"
+      >
+        <view class="card-head">
+          <view class="head-left">
+            <view class="msg-icon-box" style="background:{{item._bgColor || '#EFF6FF'}}">
+              <text>{{item._icon || '💬'}}</text>
+            </view>
+            <text class="msg-title {{item.is_read ? '' : 'msg-title-new'}}">{{item.title || '系统消息'}}</text>
+          </view>
+          <text wx:if="{{item.is_read != 1}}" class="unread-dot">●</text>
+        </view>
+        <text class="msg-body-text">{{item.content}}</text>
+        <view class="card-foot">
+          <view class="foot-tags">
+            <text class="msg-tag msg-tag-{{item._tagColor || 'blue'}}">{{item.type || '通知'}}</text>
+            <text wx:if="{{item.order_type}}" class="msg-type-tag {{typeClassMap[item.order_type]}}">{{item.order_type}}</text>
+            <text wx:if="{{item.order_status}}" class="msg-status-tag status-{{item.order_status}}">{{statusMap[item.order_status] || item.order_status}}</text>
+          </view>
+          <text class="msg-time">{{item._createdAt}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{messages.length === 0}}">
+      <text class="empty-icon">📬</text>
+      <text class="empty-text">暂无消息</text>
+      <text class="empty-sub">有新的通知时会显示在这里</text>
+    </view>
+  </view>
+</view>
+
+<!-- 筛选面板（弹窗遮罩） -->
+<view class="filter-mask" wx:if="{{showFilter}}" bindtap="closeFilter"></view>
+<view class="filter-panel {{showFilter ? 'filter-show' : ''}}">
+  <view class="filter-head">
+    <text class="filter-title">筛选消息</text>
+    <text class="filter-reset" bindtap="resetFilter">重置</text>
+  </view>
+
+  <view class="filter-body">
+    <!-- 时间范围 -->
+    <view class="filter-row">
+      <text class="filter-label">开始时间</text>
+      <picker mode="date" value="{{filter.startDate}}" bindchange="onStartDateChange">
+        <view class="filter-picker">
+          <text class="{{filter.startDate ? '' : 'placeholder'}}">{{filter.startDate || '不限'}}</text>
+          <text class="filter-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    <view class="filter-row">
+      <text class="filter-label">结束时间</text>
+      <picker mode="date" value="{{filter.endDate}}" bindchange="onEndDateChange">
+        <view class="filter-picker">
+          <text class="{{filter.endDate ? '' : 'placeholder'}}">{{filter.endDate || '不限'}}</text>
+          <text class="filter-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 工单类型 -->
+    <view class="filter-row">
+      <text class="filter-label">工单类型</text>
+      <view class="filter-select-wrap">
+        <view class="filter-select {{filter.orderType ? '' : 'placeholder'}}" wx:for="{{filterOptions.orderTypes}}" wx:key="*this" bindtap="onTypeSelect" data-val="{{item}}" style="{{item === filter.orderType ? 'background:#EBF5FF;color:#3B82F6;border-color:#3B82F6' : ''}}">
+          {{item}}
+        </view>
+        <view class="filter-select filter-select-all {{!filter.orderType ? 'active' : ''}}" bindtap="onTypeSelect" data-val="">
+          全部
+        </view>
+      </view>
+    </view>
+
+    <!-- 进度 -->
+    <view class="filter-row">
+      <text class="filter-label">进度</text>
+      <view class="filter-select-wrap">
+        <view class="filter-select filter-select-all {{!filter.orderStatus ? 'active' : ''}}" bindtap="onStatusSelect" data-val="">
+          全部
+        </view>
+        <view class="filter-select {{filter.orderStatus === 'pending' ? 'active' : ''}}" bindtap="onStatusSelect" data-val="pending">待处理</view>
+        <view class="filter-select {{filter.orderStatus === 'processing' ? 'active' : ''}}" bindtap="onStatusSelect" data-val="processing">处理中</view>
+        <view class="filter-select {{filter.orderStatus === 'completed' ? 'active' : ''}}" bindtap="onStatusSelect" data-val="completed">已完成</view>
+        <view class="filter-select {{filter.orderStatus === 'cancelled' ? 'active' : ''}}" bindtap="onStatusSelect" data-val="cancelled">已取消</view>
+      </view>
+    </view>
+
+    <!-- 维护商 -->
+    <view class="filter-row">
+      <text class="filter-label">维护商</text>
+      <view class="filter-select-wrap">
+        <view class="filter-select filter-select-all {{!filter.vendorName ? 'active' : ''}}" bindtap="onVendorSelect" data-val="">
+          全部
+        </view>
+        <view class="filter-select {{filter.vendorName === item ? 'active' : ''}}" wx:for="{{filterOptions.vendors}}" wx:key="*this" bindtap="onVendorSelect" data-val="{{item}}">
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="filter-foot">
+    <button class="filter-btn" bindtap="applyFilter">应用筛选</button>
+  </view>
+</view>

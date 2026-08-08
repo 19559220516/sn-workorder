@@ -1,0 +1,19 @@
+<!-- custom-tab-bar 纯CSS图标的底部导航栏 -->
+<view class="tab-bar">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="tab-bar-item {{selected === index ? 'active' : ''}}"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <view class="tab-icon-box {{selected === index ? 'active' : ''}}">
+      <text class="tab-icon-text">{{item.icon}}</text>
+      <view wx:if="{{item.badge && item.badge > 0}}" class="tab-badge">
+        {{item.badge > 99 ? '99+' : item.badge}}
+      </view>
+    </view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

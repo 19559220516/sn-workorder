@@ -1,0 +1,40 @@
+<!-- pages/login/login.wxml -->
+<navigation-bar title="" back="{{false}}" color="white" background="var(--primary)" homeButton="{{false}}"></navigation-bar>
+
+<view class="login-page">
+  <!-- Logo 区域 -->
+  <view class="logo-area">
+    <view class="logo-icon">SN</view>
+    <view class="logo-title">售后工单系统</view>
+    <view class="logo-subtitle">高效协作 · 敏捷售后</view>
+  </view>
+
+  <!-- 登录卡片 -->
+  <view class="login-card">
+    <view class="card-title">欢迎使用</view>
+    <view class="card-desc">授权登录后，即可管理工单、客户<br/>查看数据统计与消息通知</view>
+
+    <button
+      class="wechat-login-btn"
+      bindtap="onWechatLogin"
+      disabled="{{loading}}"
+      loading="{{loading}}"
+    >
+      <image wx:if="{{!loading}}" class="wechat-logo" src="/images/wechat.svg" mode="aspectFit"></image>
+      <text wx:if="{{!loading}}">微信快捷登录</text>
+    </button>
+
+    <view class="login-tips" wx:if="{{loading}}">
+      <text>验证身份中</text>
+      <view class="dot-anim"></view>
+      <view class="dot-anim"></view>
+      <view class="dot-anim"></view>
+    </view>
+  </view>
+
+  <!-- 底部 -->
+  <view class="footer-info">
+    <view class="footer-divider"></view>
+    <text>SN 内部管理系统 v2.0</text>
+  </view>
+</view>

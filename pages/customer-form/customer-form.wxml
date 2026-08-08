@@ -1,0 +1,54 @@
+<!-- pages/customer-form/customer-form.wxml - 新增/编辑客户 -->
+<navigation-bar title="{{isEdit ? '编辑客户' : '新增客户'}}" back="{{true}}"></navigation-bar>
+<view class="page-container">
+
+  <view class="form-card">
+
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>计费ID</view>
+      <input class="form-input" placeholder="请输入计费ID" value="{{form.billing_id}}" bindinput="onInput" data-field="billing_id" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">审计ID</view>
+      <input class="form-input" placeholder="请输入审计ID" value="{{form.audit_id}}" bindinput="onInput" data-field="audit_id" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>客户名称</view>
+      <input class="form-input" placeholder="请输入客户名称" value="{{form.name}}" bindinput="onInput" data-field="name" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>地址</view>
+      <textarea class="form-textarea" placeholder="请输入详细地址" value="{{form.address}}" bindinput="onInput" data-field="address" maxlength="200" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>联系人</view>
+      <input class="form-input" placeholder="请输入联系人姓名" value="{{form.contact_name}}" bindinput="onInput" data-field="contact_name" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>联系电话</view>
+      <input class="form-input" type="number" placeholder="请输入联系电话" value="{{form.phone}}" bindinput="onInput" data-field="phone" maxlength="11" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>维护商</view>
+      <picker class="form-picker" mode="selector" range="{{vendorList}}" range-key="name" value="{{vendorIndex}}" bindchange="onVendorChange">
+        <view class="picker-value {{form.vendor_name ? '' : 'placeholder'}}">
+          {{form.vendor_name || '请选择维护商'}}
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="form-footer">
+    <button class="btn btn-cancel" bindtap="onCancel">取消</button>
+    <button class="btn btn-save" bindtap="onSave">保存</button>
+  </view>
+</view>

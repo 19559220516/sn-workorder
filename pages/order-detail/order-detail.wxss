@@ -1,0 +1,181 @@
+/* pages/order-detail/order-detail.wxss - 工单详情 */
+
+.detail-page {
+  min-height: 100vh;
+  background: var(--bg-main);
+}
+
+.page-body {
+  padding: 0 24rpx 20rpx;
+}
+
+.form-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 0;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.order-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+  align-items: center;
+}
+
+.order-actions .btn {
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  padding: 16rpx;
+  text-align: center;
+  border: none;
+}
+
+/* ========== 时间线 ========== */
+.timeline {
+  position: relative;
+  padding-left: 40rpx;
+  margin-top: 16rpx;
+}
+
+/* 竖线 */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 16rpx;
+  top: 0;
+  bottom: 0;
+  width: 3rpx;
+  background: #E5E7EB;
+  border-radius: 2rpx;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 32rpx 32rpx;
+  margin-bottom: 4rpx;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* 时间点 */
+.timeline-dot {
+  position: absolute;
+  left: -46rpx;
+  top: 6rpx;
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #3B82F6;
+  border: 4rpx solid #DBEAFE;
+  z-index: 1;
+}
+
+.timeline-dot.gray {
+  background: #9CA3AF;
+  border-color: #E5E7EB;
+}
+
+/* 最后一项的连接线缩短 */
+.timeline-item:last-child .timeline-dot::after {
+  display: none;
+}
+
+.timeline-item:last-child::before {
+  content: '';
+  position: absolute;
+  left: -25rpx;
+  top: 26rpx;
+  bottom: 0;
+  width: 3rpx;
+  background: var(--bg-card);
+  z-index: 0;
+}
+
+/* 时间线内容卡片 */
+.timeline-content {
+  background: #F9FAFB;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  border: 1rpx solid #F0F0F0;
+}
+
+.timeline-content .tl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.timeline-content .tl-author {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.timeline-content .tl-time {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.timeline-content .tl-body {
+  font-size: 26rpx;
+  color: #4B5563;
+  line-height: 1.7;
+}
+
+.timeline-content .tl-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.timeline-content .tl-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+}
+
+/* 工单详情图片（非时间线区域） */
+.tl-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.tl-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.modal-sheet {
+  width: 100%;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding: 0 32rpx 40rpx;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.modal-option {
+  padding: 28rpx 0;
+  text-align: center;
+  font-size: var(--font-md);
+  color: var(--text-primary);
+  border-top: 1rpx solid var(--border-light);
+}

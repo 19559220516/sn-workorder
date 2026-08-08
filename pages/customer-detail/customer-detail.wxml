@@ -1,0 +1,63 @@
+<!-- pages/customer-detail/customer-detail.wxml - 客户详情 -->
+<navigation-bar title="客户详情" back="{{true}}"></navigation-bar>
+<view class="detail-page">
+  <view class="page-body">
+
+    <!-- 编号区 -->
+    <view class="id-bar">
+      <view class="id-cell">
+        <text class="cd-label">计费ID</text>
+        <text class="cd-value">{{customer.billing_id || '-'}}</text>
+      </view>
+      <view class="id-divider"></view>
+      <view class="id-cell">
+        <text class="cd-label">审计ID</text>
+        <text class="cd-value">{{customer.audit_id || '-'}}</text>
+      </view>
+    </view>
+
+    <!-- 模块分割线 -->
+    <view class="section-gap"></view>
+
+    <!-- 信息网格 -->
+    <view class="info-grid">
+      <view class="info-cell">
+        <text class="cd-label">客户名称</text>
+        <text class="cd-value">{{customer.name || '未命名'}}</text>
+      </view>
+      <view class="info-cell full">
+        <text class="cd-label">地址</text>
+        <text class="cd-value">{{customer.address || '-'}}</text>
+      </view>
+      <view class="info-cell">
+        <text class="cd-label">联系人</text>
+        <text class="cd-value">{{customer.contact_name || '-'}}</text>
+      </view>
+      <view class="info-cell">
+        <text class="cd-label">联系电话</text>
+        <text class="cd-value cd-bold">{{customer.phone || '-'}}</text>
+      </view>
+      <view class="info-cell">
+        <text class="cd-label">维护商</text>
+        <text class="cd-value">{{customer.vendor_name || '-'}}</text>
+      </view>
+    </view>
+
+    <!-- 模块分割线 -->
+    <view class="section-gap"></view>
+
+    <!-- 工单提示 -->
+    <view class="order-hint" bindtap="goOrderList">
+      <text class="hint-text">关联工单</text>
+      <text class="hint-count">{{orders.length}} 条</text>
+      <text class="hint-arrow">›</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="form-footer">
+      <button class="btn btn-outline" bindtap="goEdit">编辑客户</button>
+      <button class="btn btn-primary" bindtap="goNewOrder">新建工单</button>
+    </view>
+
+  </view>
+</view>

@@ -1,0 +1,96 @@
+<!-- pages/workbench/workbench.wxml - 工作台首页 -->
+<navigation-bar title="工作台" back="{{false}}" background="#F3F4F6" color="#1F2937" homeButton="{{false}}"></navigation-bar>
+<view class="workbench-page">
+  <!-- 顶部用户头部 -->
+  <view class="wb-header">
+    <view class="wb-header-row">
+      <view class="wb-avatar" bindtap="goProfile">
+        <image wx:if="{{userInfo.avatar}}" class="wb-avatar-img" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+        <text wx:else class="wb-avatar-text">{{userInfo.name ? userInfo.name.charAt(0) : '用'}}</text>
+      </view>
+      <view class="wb-user-center">
+        <view class="wb-greeting">{{greeting}} 👋</view>
+        <view class="wb-username">{{userInfo.name || '微信用户'}}</view>
+      </view>
+      <view class="wb-date-inline">{{currentTime}}</view>
+      <view class="wb-status-inline" bindtap="onStatusToggle">
+        <view class="wb-status-dot {{userStatus === 'online' ? 'online' : 'offline'}}"></view>
+        <text class="wb-status-text">{{userStatus === 'online' ? '在线' : '离线'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="wb-body">
+    <view class="wb-quick-actions">
+      <view class="wb-quick-card primary" bindtap="goNewOrder">
+        <view class="wb-qc-icon">📋</view>
+        <view class="wb-qc-info">
+          <text class="wb-qc-title">新建快速工单</text>
+          <text class="wb-qc-desc">快速创建维修/安装任务</text>
+        </view>
+      </view>
+      <view class="wb-quick-card success" bindtap="goNewCustomer">
+        <view class="wb-qc-icon">👤</view>
+        <view class="wb-qc-info">
+          <text class="wb-qc-title">添加新客户</text>
+          <text class="wb-qc-desc">登记新的客户信息</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 工单概览 -->
+    <view class="card">
+      <view class="flex-between mb-20">
+        <text class="card-title">工单概览</text>
+        <text class="text-sm text-primary" bindtap="goOrderList" data-status="">查看全部 →</text>
+      </view>
+      <view class="wb-stats-grid">
+        <view class="wb-stat-item warning" bindtap="goOrderList" data-status="pending">
+          <text class="wb-stat-num">{{stats.pending}}</text>
+          <text class="wb-stat-label">待处理</text>
+        </view>
+        <view class="wb-stat-item primary" bindtap="goOrderList" data-status="processing">
+          <text class="wb-stat-num">{{stats.processing}}</text>
+          <text class="wb-stat-label">处理中</text>
+        </view>
+        <view class="wb-stat-item success" bindtap="goOrderList" data-status="completed">
+          <text class="wb-stat-num">{{stats.completed}}</text>
+          <text class="wb-stat-label">已完成</text>
+        </view>
+        <view class="wb-stat-item gray">
+          <text class="wb-stat-num">{{stats.total}}</text>
+          <text class="wb-stat-label">总工单</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近工单 -->
+    <view class="card" wx:if="{{recentOrders.length > 0}}">
+      <view class="flex-between mb-20">
+        <text class="card-title">最近工单</text>
+        <text class="text-sm text-primary" bindtap="goOrderList" data-status="">全部 →</text>
+      </view>
+      <view class="wb-order-list">
+        <view
+          class="wb-order-item"
+          wx:for="{{recentOrders}}"
+          wx:key="id"
+          bindtap="goOrderDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="wb-oi-dot {{item.status}}"></view>
+          <view class="wb-oi-info">
+            <view class="flex-between">
+              <text class="wb-oi-title ellipsis">{{item.title || '工单#' + item.id}}</text>
+              <text class="tag tag-{{item.status === 'pending' ? 'orange' : item.status === 'processing' ? 'blue' : item.status === 'completed' ? 'green' : 'gray'}}">
+                {{statusMap[item.status]}}
+              </text>
+            </view>
+            <text class="wb-oi-customer text-xs text-hint">{{item.customer_name || item.customer || '-'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
