@@ -332,6 +332,8 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
 .pc-stats .ps .psv{font-size:22px;font-weight:700;line-height:1}
 .pc-stats .ps .psl{font-size:9px;color:var(--g400);margin-top:2px}
 .ps.c1 .psv{color:var(--orange)}.ps.c2 .psv{color:var(--blue)}.ps.c3 .psv{color:var(--green)}
+.pc-divider{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:600;color:var(--g400);margin:2px 0 8px 2px}
+.pc-divider::after{content:'';flex:1;height:1px;background:var(--g100)}
 .pc-tbl{background:#fff;border-radius:6px;overflow-x:auto;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .pc-tbl table{width:100%;border-collapse:collapse;font-size:10px;white-space:nowrap}
 .pc-tbl th{text-align:left;padding:7px 6px;background:var(--g50);color:var(--g500);font-weight:600;font-size:9px}
@@ -339,6 +341,28 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
 .pc-tbl a{text-decoration:none;margin:0 2px}
 .pc-tbl a:hover{text-decoration:underline}
 .pc-pag span.on{color:var(--pcBlue);font-weight:600}
+
+/* ========== 账号设置 ========== */
+.acc-tabs{display:flex;gap:0;background:#fff;border:1px solid var(--g100);border-radius:6px 6px 0 0;border-bottom:1px solid var(--g100)}
+.acc-tab{background:none;border:none;border-bottom:2px solid transparent;padding:11px 20px;cursor:pointer;font-size:10px;color:var(--g400);margin-bottom:-1px;transition:all .15s;font-family:inherit}
+.acc-tab:hover{color:var(--pcBlue)}
+.acc-tab.active{color:var(--pcBlue);border-bottom-color:var(--pcBlue);font-weight:600}
+.acc-pnl{margin-top:0}
+.acc-card{background:#fff;border:1px solid var(--g100);border-radius:6px;padding:18px;margin-top:10px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.acc-card-hd{display:flex;align-items:center;gap:6px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--g100);font-size:10px;font-weight:600;color:var(--g700)}
+.acc-pro{display:flex;align-items:center;gap:18px}
+.acc-meta{flex:1;display:flex;flex-direction:column;gap:10px}
+.acc-row{display:flex;align-items:center;gap:10px;font-size:10px}
+.acc-lbl{color:var(--g400);font-size:10px;width:52px;flex-shrink:0}
+.acc-val{color:var(--g700);font-weight:500}
+.acc-badge{display:inline-block;padding:2px 10px;font-size:9px;font-weight:500;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;line-height:1.5}
+.acc-form{max-width:340px}
+.acc-fg{margin-bottom:14px}
+.acc-fl{display:block;margin-bottom:5px;font-size:10px;font-weight:500;color:var(--g600)}
+.acc-fi{width:100%;padding:8px 10px;border:1px solid var(--g100);border-radius:4px;font-size:10px;outline:none;font-family:inherit;height:34px;background:#fff;color:var(--g700);box-sizing:border-box}
+.acc-fi:focus{border-color:var(--pcBlue)}
+.acc-fi::placeholder{color:var(--g300)}
+.acc-fa{padding-top:14px;margin-top:6px;border-top:1px solid var(--g100)}
 
 /* PC sub-screen toolbar */
 .pc-tb-row{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--g100);flex-wrap:wrap}
@@ -470,10 +494,10 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
     <!-- Recent Orders -->
     <div class="wb-sect">最近工单</div>
     <div class="wb-list">
-      <div class="wb-item" style="cursor:pointer" onclick="switchTo('order-detail')"><div class="wi-dot" style="background:var(--orange)"></div><div class="wi-info"><div class="wi-title">空压机异响维修</div><div class="wi-meta">张三 · 08-08 10:30</div></div><span class="st st-pend">待处理</span></div>
-      <div class="wb-item" style="cursor:pointer" onclick="switchTo('order-detail')"><div class="wi-dot" style="background:var(--blue)"></div><div class="wi-info"><div class="wi-title">制冷设备不制冷</div><div class="wi-meta">王芳 · 08-07 15:20</div></div><span class="st st-proc">处理中</span></div>
-      <div class="wb-item" style="cursor:pointer" onclick="switchTo('order-detail')"><div class="wi-dot" style="background:var(--green)"></div><div class="wi-info"><div class="wi-title">注塑机模具故障</div><div class="wi-meta">赵六 · 08-08 08:15</div></div><span class="st st-done">已完成</span></div>
-      <div class="wb-item" style="cursor:pointer" onclick="switchTo('order-detail')"><div class="wi-dot" style="background:var(--green)"></div><div class="wi-info"><div class="wi-title">数控机床精度偏差</div><div class="wi-meta">李四 · 08-06 14:00</div></div><span class="st st-done">已完成</span></div>
+      <div class="wb-item" style="cursor:pointer" onclick="switchToOrderDetail(1)"><div class="wi-dot" style="background:var(--orange)"></div><div class="wi-info"><div class="wi-title">空压机异响维修</div><div class="wi-meta">张三 · 08-08 10:30</div></div><span class="st st-pend">待处理</span></div>
+      <div class="wb-item" style="cursor:pointer" onclick="switchToOrderDetail(2)"><div class="wi-dot" style="background:var(--blue)"></div><div class="wi-info"><div class="wi-title">制冷设备不制冷</div><div class="wi-meta">王芳 · 08-07 15:20</div></div><span class="st st-proc">处理中</span></div>
+      <div class="wb-item" style="cursor:pointer" onclick="switchToOrderDetail(3)"><div class="wi-dot" style="background:var(--green)"></div><div class="wi-info"><div class="wi-title">注塑机模具故障</div><div class="wi-meta">赵六 · 08-08 08:15</div></div><span class="st st-done">已完成</span></div>
+      <div class="wb-item" style="cursor:pointer" onclick="switchToOrderDetail(4)"><div class="wi-dot" style="background:var(--green)"></div><div class="wi-info"><div class="wi-title">数控机床精度偏差</div><div class="wi-meta">李四 · 08-06 14:00</div></div><span class="st st-done">已完成</span></div>
     </div>
   </div>
 </div>
@@ -489,27 +513,27 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
         <span class="ftag on" style="cursor:pointer" onclick="this.parentElement.querySelectorAll('.ftag').forEach(t=>t.classList.remove('on'));this.classList.add('on')">全部</span><span class="ftag" style="cursor:pointer" onclick="this.parentElement.querySelectorAll('.ftag').forEach(t=>t.classList.remove('on'));this.classList.add('on')">待处理</span><span class="ftag" style="cursor:pointer" onclick="this.parentElement.querySelectorAll('.ftag').forEach(t=>t.classList.remove('on'));this.classList.add('on')">处理中</span><span class="ftag" style="cursor:pointer" onclick="this.parentElement.querySelectorAll('.ftag').forEach(t=>t.classList.remove('on'));this.classList.add('on')">已完成</span>
       </div>
     </div>
-    <div class="ol-card" style="cursor:pointer" onclick="switchTo('order-detail')">
+    <div class="ol-card" style="cursor:pointer" onclick="switchToOrderDetail(1)">
       <div class="ol-hd"><span class="ol-title">空压机异响维修</span><span class="st st-pend">待处理</span></div>
       <div class="ol-body"><span>👤 张三</span><span class="tg tg-b">维修</span></div>
       <div class="ol-ft"><span>#001</span><span>08-08 10:30</span></div>
     </div>
-    <div class="ol-card" style="cursor:pointer" onclick="switchTo('order-detail')">
+    <div class="ol-card" style="cursor:pointer" onclick="switchToOrderDetail(2)">
       <div class="ol-hd"><span class="ol-title">制冷设备不制冷</span><span class="st st-proc">处理中</span></div>
       <div class="ol-body"><span>👤 王芳</span><span class="tg tg-o">保养</span></div>
       <div class="ol-ft"><span>#002</span><span>08-07 15:20</span></div>
     </div>
-    <div class="ol-card" style="cursor:pointer" onclick="switchTo('order-detail')">
+    <div class="ol-card" style="cursor:pointer" onclick="switchToOrderDetail(3)">
       <div class="ol-hd"><span class="ol-title">注塑机模具故障</span><span class="st st-done">已完成</span></div>
       <div class="ol-body"><span>👤 赵六</span><span class="tg tg-g">维修</span></div>
       <div class="ol-ft"><span>#003</span><span>08-08 08:15</span></div>
     </div>
-    <div class="ol-card" style="cursor:pointer" onclick="switchTo('order-detail')">
+    <div class="ol-card" style="cursor:pointer" onclick="switchToOrderDetail(4)">
       <div class="ol-hd"><span class="ol-title">数控机床精度偏差</span><span class="st st-proc">处理中</span></div>
       <div class="ol-body"><span>👤 李四</span><span class="tg tg-b">巡检</span></div>
       <div class="ol-ft"><span>#004</span><span>08-06 14:00</span></div>
     </div>
-    <div class="ol-card" style="cursor:pointer" onclick="switchTo('order-detail')">
+    <div class="ol-card" style="cursor:pointer" onclick="switchToOrderDetail(5)">
       <div class="ol-hd"><span class="ol-title">传送带电机过热</span><span class="st st-done">已完成</span></div>
       <div class="ol-body"><span>👤 钱七</span><span class="tg tg-g">安装</span></div>
       <div class="ol-ft"><span>#005</span><span>08-05 09:00</span></div>
@@ -523,12 +547,12 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
 <div class="screen" id="sc-order-detail">
 <div class="od-page" style="flex:1;overflow-y:auto">
   <div class="od-card">
-    <div class="od-hd"><span class="od-title">空压机异响维修</span><span class="st st-proc">处理中</span></div>
+    <div class="od-hd"><span class="od-title" id="od-title">加载中...</span><span class="st st-proc" id="od-status">处理中</span></div>
     <div class="od-grid">
       <div class="od-item"><div class="od-lbl">客户</div><div class="od-val">张三</div></div>
       <div class="od-item"><div class="od-lbl">设备位置</div><div class="od-val">车间A区</div></div>
       <div class="od-item"><div class="od-lbl">工单类型</div><div class="od-val"><span class="tg tg-b">维修</span></div></div>
-      <div class="od-item"><div class="od-lbl">预估费用</div><div class="od-val" style="color:var(--red)">¥3,500</div></div>
+      <div class="od-item"><div class="od-lbl">预估费用</div><div class="od-val" style="color:var(--red)" id="od-cost">¥--</div></div>
       <div class="od-item"><div class="od-lbl">优先级</div><div class="od-val"><span class="st st-proc" style="font-size:11px">高</span></div></div>
       <div class="od-item"><div class="od-lbl">负责人 / 维护商</div><div class="od-val">李明 / 鑫达维修</div></div>
       <div class="od-item"><div class="od-lbl">创建时间</div><div class="od-val">2026-08-08 10:30</div></div>
@@ -537,7 +561,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
   </div>
   <div class="od-card">
     <div class="b f14" style="margin-bottom:8px">工单描述</div>
-    <div class="od-desc" style="padding:0">空压机运行时出现异常金属撞击声，压力表指示不稳定，怀疑曲轴轴承磨损。需要专业维修人员现场检查并更换损坏部件。</div>
+    <div class="od-desc" id="od-desc" style="padding:0">加载中...</div>
     <div class="od-photos"><div style="width:72px;height:72px;background:var(--g100);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--g300)">🖼️</div><div style="width:72px;height:72px;background:var(--g100);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--g300)">🖼️</div></div>
   </div>
   <div class="od-acts">
@@ -704,9 +728,9 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
   </div>
   <div class="cd-orders">
     <h4>关联工单 (5)</h4>
-    <div class="cd-order-item" style="cursor:pointer" onclick="switchTo('order-detail')"><span>空压机异响维修</span><span class="st st-proc">处理中</span></div>
-    <div class="cd-order-item" style="cursor:pointer" onclick="switchTo('order-detail')"><span>制冷管路检查</span><span class="st st-done">已完成</span></div>
-    <div class="cd-order-item" style="cursor:pointer" onclick="switchTo('order-detail')"><span>电机保养</span><span class="st st-done">已完成</span></div>
+    <div class="cd-order-item" style="cursor:pointer" onclick="switchToOrderDetail(1)"><span>空压机异响维修</span><span class="st st-proc">处理中</span></div>
+    <div class="cd-order-item" style="cursor:pointer" onclick="switchToOrderDetail(2)"><span>制冷管路检查</span><span class="st st-done">已完成</span></div>
+    <div class="cd-order-item" style="cursor:pointer" onclick="switchToOrderDetail(4)"><span>电机保养</span><span class="st st-done">已完成</span></div>
   </div>
   <div class="cd-btns">
     <button style="background:var(--blue);color:#fff;cursor:pointer" onclick="switchTo('order-form')">编辑客户</button>
@@ -802,6 +826,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
     <div class="pc-si" id="pcsi-users" onclick="switchTo('pc-users')"><i>👤</i>用户</div>
     <div class="pc-si" id="pcsi-vendors" onclick="switchTo('pc-vendors')"><i>🏢</i>维护商</div>
     <div style="flex:1"></div>
+    <div class="pc-si" id="pcsi-account" onclick="switchTo('pc-account')"><i>⚙️</i>账号设置</div>
     <div class="pc-si" onclick="switchTo('pc-login')"><i>🚪</i>退出</div>
   </div>
     <div class="pc-content">
@@ -810,6 +835,12 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
         <div class="ps c2"><div class="psv" style="font-size:17px">23</div><div class="psl">处理中</div></div>
         <div class="ps c3"><div class="psv" style="font-size:17px">98</div><div class="psl">已完成</div></div>
         <div class="ps"><div class="psv" style="font-size:17px;color:var(--g700)">128</div><div class="psl">总工单</div></div>
+      </div>
+      <div class="pc-divider"><span>💵 金额汇总</span></div>
+      <div class="pc-stats">
+        <div class="ps c3"><div class="psv" style="font-size:17px" id="pcDashCompleted">¥--</div><div class="psl">本月收入</div></div>
+        <div class="ps c1"><div class="psv" style="font-size:17px" id="pcDashPending">¥--</div><div class="psl">待收款</div></div>
+        <div class="ps"><div class="psv" style="font-size:17px;color:var(--pcBlue)" id="pcDashTotal">¥--</div><div class="psl">总金额</div></div>
       </div>
       <div class="pc-tbl">
         <table>
@@ -844,6 +875,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
       <div class="pc-si" onclick="switchTo('pc-users')"><i>👤</i>用户</div>
       <div class="pc-si" onclick="switchTo('pc-vendors')"><i>🏢</i>维护商</div>
       <div style="flex:1"></div>
+      <div class="pc-si" onclick="switchTo('pc-account')"><i>⚙️</i>账号设置</div>
       <div class="pc-si" onclick="switchTo('pc-login')"><i>🚪</i>退出</div>
     </div>
     <div class="pc-content">
@@ -856,12 +888,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
       <div class="pc-tbl">
         <table>
           <tr><th style="width:24px"><input type="checkbox"></th><th>#</th><th>工单标题</th><th>客户</th><th>类型</th><th>状态</th><th>优先级</th><th>负责人</th><th>费用</th><th>创建时间</th><th>操作</th></tr>
-          <tr><td><input type="checkbox"></td><td>1</td><td>空压机异响维修</td><td>张三</td><td><span class="tg tg-b">维修</span></td><td><span class="st st-pend st-sm">待处理</span></td><td><span class="tg tg-r">高</span></td><td>-</td><td>¥3,500</td><td>08-08 10:30</td><td><a href="javascript:void(0)" onclick="switchTo('order-detail')" style="color:var(--blue)">详情</a> <a href="javascript:void(0)" onclick="switchTo('order-form')" style="color:var(--orange)">编辑</a></td></tr>
-          <tr><td><input type="checkbox"></td><td>2</td><td>制冷设备不制冷</td><td>王芳</td><td><span class="tg tg-o">保养</span></td><td><span class="st st-proc st-sm">处理中</span></td><td><span class="tg tg-o">中</span></td><td>李明</td><td>¥1,200</td><td>08-07 15:20</td><td><a href="javascript:void(0)" onclick="switchTo('order-detail')" style="color:var(--blue)">详情</a> <a href="javascript:void(0)" onclick="switchTo('order-form')" style="color:var(--orange)">编辑</a></td></tr>
-          <tr><td><input type="checkbox"></td><td>3</td><td>注塑机模具故障</td><td>赵六</td><td><span class="tg tg-g">维修</span></td><td><span class="st st-done st-sm">已完成</span></td><td><span class="tg tg-g">低</span></td><td>王工</td><td>¥8,000</td><td>08-08 08:15</td><td><a href="javascript:void(0)" onclick="switchTo('order-detail')" style="color:var(--blue)">详情</a> <a href="javascript:void(0)" onclick="switchTo('order-form')" style="color:var(--orange)">编辑</a></td></tr>
-          <tr><td><input type="checkbox"></td><td>4</td><td>数控机床精度偏差</td><td>李四</td><td><span class="tg tg-b">巡检</span></td><td><span class="st st-proc st-sm">处理中</span></td><td><span class="tg tg-r">高</span></td><td>周工</td><td>¥2,600</td><td>08-06 14:00</td><td><a href="javascript:void(0)" onclick="switchTo('order-detail')" style="color:var(--blue)">详情</a> <a href="javascript:void(0)" onclick="switchTo('order-form')" style="color:var(--orange)">编辑</a></td></tr>
-          <tr><td><input type="checkbox"></td><td>5</td><td>传送带电机过热</td><td>钱七</td><td><span class="tg tg-g">安装</span></td><td><span class="st st-done st-sm">已完成</span></td><td><span class="tg tg-o">中</span></td><td>刘工</td><td>¥450</td><td>08-05 09:00</td><td><a href="javascript:void(0)" onclick="switchTo('order-detail')" style="color:var(--blue)">详情</a> <a href="javascript:void(0)" onclick="switchTo('order-form')" style="color:var(--orange)">编辑</a></td></tr>
-          <tr><td><input type="checkbox"></td><td>6</td><td>冲压机液压故障</td><td>孙八</td><td><span class="tg tg-b">维修</span></td><td><span class="st st-done st-sm">已完成</span></td><td><span class="tg tg-g">低</span></td><td>赵工</td><td>¥5,100</td><td>08-04 11:00</td><td><a href="javascript:void(0)" onclick="switchTo('order-detail')" style="color:var(--blue)">详情</a> <a href="javascript:void(0)" onclick="switchTo('order-form')" style="color:var(--orange)">编辑</a></td></tr>
+          <tbody id="pcOrdersTbody"></tbody>
         </table>
       </div>
       <div class="pc-pag"><span>共 128 条</span><span style="margin-left:auto">‹</span><span class="on">1</span><span>2</span><span>3</span><span>...</span><span>22</span><span>›</span></div>
@@ -885,6 +912,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
       <div class="pc-si" onclick="switchTo('pc-users')"><i>👤</i>用户</div>
       <div class="pc-si" onclick="switchTo('pc-vendors')"><i>🏢</i>维护商</div>
       <div style="flex:1"></div>
+      <div class="pc-si" onclick="switchTo('pc-account')"><i>⚙️</i>账号设置</div>
       <div class="pc-si" onclick="switchTo('pc-login')"><i>🚪</i>退出</div>
     </div>
     <div class="pc-content">
@@ -923,6 +951,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
       <div class="pc-si on" onclick="switchTo('pc-users')"><i>👤</i>用户</div>
       <div class="pc-si" onclick="switchTo('pc-vendors')"><i>🏢</i>维护商</div>
       <div style="flex:1"></div>
+      <div class="pc-si" onclick="switchTo('pc-account')"><i>⚙️</i>账号设置</div>
       <div class="pc-si" onclick="switchTo('pc-login')"><i>🚪</i>退出</div>
     </div>
     <div class="pc-content">
@@ -964,6 +993,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
       <div class="pc-si" onclick="switchTo('pc-users')"><i>👤</i>用户</div>
       <div class="pc-si on" onclick="switchTo('pc-vendors')"><i>🏢</i>维护商</div>
       <div style="flex:1"></div>
+      <div class="pc-si" onclick="switchTo('pc-account')"><i>⚙️</i>账号设置</div>
       <div class="pc-si" onclick="switchTo('pc-login')"><i>🚪</i>退出</div>
     </div>
     <div class="pc-content">
@@ -982,6 +1012,102 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC'
         </table>
       </div>
       <div class="pc-pag"><span>共 8 条</span><span style="margin-left:auto">‹</span><span class="on">1</span><span>2</span><span>›</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ====== PC SUB: ACCOUNT ====== -->
+<div class="screen" id="sc-pc-account">
+<div class="pc-main">
+  <div class="pc-header">
+    <span style="display:flex;align-items:center;gap:6px"><span style="font-size:16px;cursor:pointer" onclick="switchTo('pc-admin')">☰</span><span class="pc-title">账号设置</span></span>
+    <span class="pc-user"><span>Admin</span><span style="font-size:18px">👤</span></span>
+  </div>
+  <div class="pc-body">
+    <div class="pc-sidebar">
+      <div class="pc-si" onclick="switchTo('pc-admin')"><i>📊</i>仪表盘</div>
+      <div class="pc-si" onclick="switchTo('pc-orders')"><i>📋</i>工单</div>
+      <div class="pc-si" onclick="switchTo('pc-customers')"><i>👥</i>客户</div>
+      <div class="pc-si" onclick="switchTo('pc-users')"><i>👤</i>用户</div>
+      <div class="pc-si" onclick="switchTo('pc-vendors')"><i>🏢</i>维护商</div>
+      <div style="flex:1"></div>
+      <div class="pc-si on" onclick="switchTo('pc-account')"><i>⚙️</i>账号设置</div>
+      <div class="pc-si" onclick="switchTo('pc-login')"><i>🚪</i>退出</div>
+    </div>
+    <div class="pc-content">
+      <!-- 标签栏 -->
+      <div class="acc-tabs">
+        <button class="acc-tab active" onclick="document.querySelectorAll('.acc-pnl').forEach(p=>p.style.display='none');document.getElementById('acc-pnl-info').style.display='block';document.querySelectorAll('.acc-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">账户信息</button>
+        <button class="acc-tab" onclick="document.querySelectorAll('.acc-pnl').forEach(p=>p.style.display='none');document.getElementById('acc-pnl-security').style.display='block';document.querySelectorAll('.acc-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">安全设置</button>
+        <button class="acc-tab" onclick="document.querySelectorAll('.acc-pnl').forEach(p=>p.style.display='none');document.getElementById('acc-pnl-session').style.display='block';document.querySelectorAll('.acc-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">会话管理</button>
+      </div>
+
+      <!-- 账户信息 -->
+      <div class="acc-pnl" id="acc-pnl-info" style="display:block">
+        <div class="acc-card">
+          <div class="acc-card-hd"><span>👤</span> 用户基本信息</div>
+          <div class="acc-pro">
+            <div class="acc-ava-lg" style="background:var(--pcBlue);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700">AD</div>
+            <div class="acc-meta">
+              <div class="acc-row"><span class="acc-lbl">用户名</span><span class="acc-val">Admin</span></div>
+              <div class="acc-row"><span class="acc-lbl">角色</span><span class="acc-badge">用户</span></div>
+              <div class="acc-row"><span class="acc-lbl">最后登录</span><span class="acc-val" style="color:var(--g400)">2026-08-08 14:32</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-card">
+          <div class="acc-card-hd"><span>✏️</span> 修改用户名</div>
+          <div class="acc-form">
+            <div class="acc-fg">
+              <label class="acc-fl">新用户名</label>
+              <input class="acc-fi" type="text" placeholder="请输入新的用户名（至少2个字符）" value="Admin">
+            </div>
+            <div class="acc-fg">
+              <label class="acc-fl">当前密码 <span style="color:var(--g400);font-weight:400;font-size:10px">输入当前密码以确认身份</span></label>
+              <input class="acc-fi" type="password" placeholder="请输入当前密码">
+            </div>
+            <div class="acc-fa"><button class="btn pc-btn">更新用户名</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 安全设置 -->
+      <div class="acc-pnl" id="acc-pnl-security" style="display:none">
+        <div class="acc-card">
+          <div class="acc-card-hd"><span>🔐</span> 修改登录密码</div>
+          <div class="acc-form">
+            <div class="acc-fg">
+              <label class="acc-fl">旧密码</label>
+              <input class="acc-fi" type="password" placeholder="请输入旧密码">
+            </div>
+            <div class="acc-fg">
+              <label class="acc-fl">新密码</label>
+              <input class="acc-fi" type="password" placeholder="请输入新密码（不少于6位）">
+            </div>
+            <div class="acc-fg">
+              <label class="acc-fl">确认新密码</label>
+              <input class="acc-fi" type="password" placeholder="请再次输入新密码">
+            </div>
+            <div class="acc-fa"><button class="btn pc-btn">修改密码</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 会话管理 -->
+      <div class="acc-pnl" id="acc-pnl-session" style="display:none">
+        <div class="acc-card">
+          <div class="acc-card-hd"><span>🌐</span> 当前会话</div>
+          <div class="acc-meta" style="padding:4px 0">
+            <div class="acc-row" style="padding:10px 0;border-bottom:1px solid var(--g100)"><span class="acc-lbl">IP 地址</span><span class="acc-val">192.168.1.100</span></div>
+            <div class="acc-row" style="padding:10px 0;border-bottom:1px solid var(--g100)"><span class="acc-lbl">登录时间</span><span class="acc-val">2026-08-08 14:32:15</span></div>
+            <div class="acc-row" style="padding:10px 0;border-bottom:1px solid var(--g100)"><span class="acc-lbl">最后操作</span><span class="acc-val">2026-08-08 15:10:42</span></div>
+            <div class="acc-row" style="padding:10px 0"><span class="acc-lbl">登录状态</span><span class="acc-badge" style="background:#F0FDF4;color:#166534;border-color:#BBF7D0">在线</span></div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
@@ -1041,7 +1167,8 @@ const screens = {
   'pc-orders':{title:'PC工单管理',sub:'搜索 · 筛选 · 批量操作',nav:'工单管理',tab:false},
   'pc-customers':{title:'PC客户管理',sub:'计费ID · 关联维护商',nav:'客户管理',tab:false},
   'pc-users':{title:'PC用户管理',sub:'在线状态 · 角色筛选',nav:'用户管理',tab:false},
-  'pc-vendors':{title:'PC维护商管理',sub:'服务类型 · 工单统计',nav:'维护商管理',tab:false}
+  'pc-vendors':{title:'PC维护商管理',sub:'服务类型 · 工单统计',nav:'维护商管理',tab:false},
+  'pc-account':{title:'PC账号设置',sub:'账户信息 · 安全设置 · 会话管理',nav:'账号设置',tab:false}
 };
 
 // Info descriptions
@@ -1058,14 +1185,52 @@ const infoDesc = {
   mine:'<h4>个人中心</h4><p>蓝色渐变头像卡片 + 4项数据统计 + 白色功能菜单 + 红色退出按钮。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>用户头像+姓名+手机号+角色</li><li>4项统计（待处理/处理中/已完成/全部）</li><li>菜单含彩色图标（我的工单/绩效/消息/状态/设置）</li><li>在线状态显示+切换</li></ul>',
   statistics:'<h4>数据统计</h4><p>全员/个人分段控件 + 时间筛选 + 核心指标 + 类型分布柱状图。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>全员/个人统计切换</li><li>本周/本月/本季度时间筛选</li><li>4项核心指标数字展示</li><li>工单类型分布彩色柱状图</li></ul>',
   'pc-login':'<h4>PC登录页</h4><p>蓝紫色渐变背景 + 居中白色登录卡片（400px宽）。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>S.N. Logo + 系统标题</li><li>用户名+密码输入框</li><li>默认管理员：admin / admin123</li></ul>',
-  'pc-admin':'<h4>PC管理后台</h4><p>深色侧边栏(<span class="tg tg-b">#1A2332</span>) + 白色内容区 + 顶部导航栏。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>仪表盘：4项统计卡片 + 数据表格</li><li>工单/客户/用户/维护商 CRUD</li><li>ID顺序编号、表头全选</li><li>操作日志、消息通知</li></ul>',
+  'pc-admin':'<h4>PC管理后台</h4><p>深色侧边栏(<span class="tg tg-b">#1A2332</span>) + 白色内容区 + 顶部导航栏。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>仪表盘：4项工单统计 + 3项金额汇总 + 最近工单表格</li><li>工单/客户/用户/维护商 CRUD</li><li>ID顺序编号、表头全选</li><li>操作日志、消息通知</li></ul>',
   'pc-orders':'<h4>PC工单管理</h4><p>搜索+状态/类型筛选 + 批量操作 + 数据表格 + 分页。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>多条件搜索（标题/客户/编号）</li><li>状态+类型双重筛选</li><li>表头全选、批量删除</li><li>ID顺序编号、操作列（详情/编辑）</li></ul>',
   'pc-customers':'<h4>PC客户管理</h4><p>搜索+数据表格（计费ID/名称/公司/地址/电话/维护商）+分页。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>计费ID/名称/地址/电话多条件搜索</li><li>表头全选、批量删除</li><li>ID顺序编号</li></ul>',
   'pc-users':'<h4>PC用户管理</h4><p>搜索+状态/角色筛选 + 数据表格 + 在线状态实时显示。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>在线/离线筛选</li><li>角色筛选（工程师/管理员/技师）</li><li>在线状态彩色标签</li><li>每15秒轮询刷新</li></ul>',
-  'pc-vendors':'<h4>PC维护商管理</h4><p>搜索+数据表格（名称/联系人/电话/服务类型/地址/工单数）。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>名称/联系人搜索</li><li>服务类型列显示</li><li>关联工单数量统计</li></ul>'
+  'pc-vendors':'<h4>PC维护商管理</h4><p>搜索+数据表格（名称/联系人/电话/服务类型/地址/工单数）。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>名称/联系人搜索</li><li>服务类型列显示</li><li>关联工单数量统计</li></ul>',
+  'pc-account':'<h4>PC账号设置</h4><p>简约商务卡片式布局，三大标签页切换。</p><p style="margin-top:4px"><strong>核心功能：</strong></p><ul><li>账户信息：用户基本信息 + 修改用户名</li><li>安全设置：修改登录密码</li><li>会话管理：IP/登录时间/操作记录</li></ul>'
 };
 
 let cur = 'login';
+
+// ===== 工单数据（金额动态来源） =====
+const ordersData = [
+  { id:1, title:'空压机异响维修', customer:'张三', type:'维修', status:'pending', priority:'高', assignee:'-', cost:3500, time:'08-08 10:30', desc:'空压机运行时出现异常金属撞击声，压力表指示不稳定，怀疑曲轴轴承磨损。需要专业维修人员现场检查并更换损坏部件。' },
+  { id:2, title:'制冷设备不制冷', customer:'王芳', type:'保养', status:'processing', priority:'中', assignee:'李明', cost:1200, time:'08-07 15:20' },
+  { id:3, title:'注塑机模具故障', customer:'赵六', type:'维修', status:'completed', priority:'低', assignee:'王工', cost:8000, time:'08-08 08:15' },
+  { id:4, title:'数控机床精度偏差', customer:'李四', type:'巡检', status:'processing', priority:'高', assignee:'周工', cost:2600, time:'08-06 14:00' },
+  { id:5, title:'传送带电机过热', customer:'钱七', type:'安装', status:'completed', priority:'中', assignee:'刘工', cost:450, time:'08-05 09:00' },
+  { id:6, title:'冲压机液压故障', customer:'孙八', type:'维修', status:'completed', priority:'低', assignee:'赵工', cost:5100, time:'08-04 11:00' }
+];
+
+// 根据工单数据计算金额汇总
+function computeAmounts() {
+  const total = ordersData.reduce((s, o) => s + o.cost, 0);
+  const completed = ordersData.filter(o => o.status === 'completed').reduce((s, o) => s + o.cost, 0);
+  const pending = ordersData.filter(o => o.status === 'pending' || o.status === 'processing').reduce((s, o) => s + o.cost, 0);
+  return { total, completed, pending };
+}
+
+// 格式化金额为千分位显示
+function fmt(amount) { return '¥' + amount.toLocaleString(); }
+
+// 获取状态标签 class
+function statusClass(s) { return s === 'pending' ? 'st st-pend st-sm' : s === 'processing' ? 'st st-proc st-sm' : 'st st-done st-sm'; }
+function statusText(s) { return s === 'pending' ? '待处理' : s === 'processing' ? '处理中' : '已完成'; }
+
+// 获取类型标签 class
+function typeClass(t) {
+  const map = { '维修':'tg tg-b', '保养':'tg tg-o', '巡检':'tg tg-b', '安装':'tg tg-g' };
+  return map[t] || 'tg tg-b';
+}
+
+// 获取优先级标签 class
+function priorityClass(p) {
+  const map = { '高':'tg tg-r', '中':'tg tg-o', '低':'tg tg-g' };
+  return map[p] || 'tg tg-o';
+}
 
 function switchTo(name) {
   const s = screens[name]; if(!s) return;
@@ -1096,8 +1261,68 @@ function switchTo(name) {
   // info
   document.getElementById('infoBlock').innerHTML = infoDesc[name]||'';
 
+  // 动态更新金额（根据工单数据计算）
+  const amt = computeAmounts();
+
+  // PC仪表盘金额汇总
+  const pcCompleted = document.getElementById('pcDashCompleted');
+  const pcPending = document.getElementById('pcDashPending');
+  const pcTotal = document.getElementById('pcDashTotal');
+  if (pcCompleted) pcCompleted.textContent = fmt(amt.completed);
+  if (pcPending) pcPending.textContent = fmt(amt.pending);
+  if (pcTotal) pcTotal.textContent = fmt(amt.total);
+
+  // PC工单列表表格
+  const orderTbody = document.getElementById('pcOrdersTbody');
+  if (orderTbody) {
+    orderTbody.innerHTML = ordersData.map((o, i) =>
+      '<tr>' +
+      '<td><input type="checkbox"></td>' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td>' + o.title + '</td>' +
+      '<td>' + o.customer + '</td>' +
+      '<td><span class="' + typeClass(o.type) + '">' + o.type + '</span></td>' +
+      '<td><span class="' + statusClass(o.status) + '">' + statusText(o.status) + '</span></td>' +
+      '<td><span class="' + priorityClass(o.priority) + '">' + o.priority + '</span></td>' +
+      '<td>' + o.assignee + '</td>' +
+      '<td style="color:var(--red)">' + fmt(o.cost) + '</td>' +
+      '<td>' + o.time + '</td>' +
+      '<td><a href="javascript:void(0)" onclick="switchToOrderDetail(' + o.id + ')" style="color:var(--blue)">详情</a> <a href="javascript:void(0)" onclick="switchTo(\'order-form\')" style="color:var(--orange)">编辑</a></td>' +
+      '</tr>'
+    ).join('');
+  }
+
+  // 工单详情金额（如果当前是 order-detail 且有选中工单）
+  if (name === 'order-detail' && window._currentOrderId) {
+    const ord = ordersData.find(o => o.id === window._currentOrderId);
+    if (ord) {
+      const odTitle = document.getElementById('od-title');
+      const odCost = document.getElementById('od-cost');
+      const odStatus = document.getElementById('od-status');
+      const odDesc = document.getElementById('od-desc');
+      if (odTitle) odTitle.textContent = ord.title;
+      if (odCost) odCost.textContent = fmt(ord.cost);
+      if (odStatus) { odStatus.textContent = statusText(ord.status); odStatus.className = statusClass(ord.status); }
+      if (odDesc && ord.desc) odDesc.textContent = ord.desc;
+    }
+  }
+
+  // 工单统计数字
+  document.querySelectorAll('#sc-pc-admin .psv').forEach((el, i) => {
+    if (i === 0) el.textContent = ordersData.filter(o => o.status === 'pending').length;
+    if (i === 1) el.textContent = ordersData.filter(o => o.status === 'processing').length;
+    if (i === 2) el.textContent = ordersData.filter(o => o.status === 'completed').length;
+    if (i === 3) el.textContent = ordersData.length;
+  });
+
   // scroll content to top
   document.getElementById('phoneCtn').scrollTop = 0;
+}
+
+// 从工单列表跳转到工单详情
+function switchToOrderDetail(orderId) {
+  window._currentOrderId = orderId;
+  switchTo('order-detail');
 }
 
 // Sidebar clicks

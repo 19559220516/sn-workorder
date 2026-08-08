@@ -65,6 +65,27 @@
       </view>
     </view>
 
+    <!-- 金额汇总 -->
+    <view class="card">
+      <view class="flex-between mb-20">
+        <text class="card-title">金额汇总</text>
+      </view>
+      <view class="wb-stats-grid">
+        <view class="wb-stat-item success">
+          <text class="wb-stat-num">¥{{completedAmount}}</text>
+          <text class="wb-stat-label">本月收入</text>
+        </view>
+        <view class="wb-stat-item warning">
+          <text class="wb-stat-num">¥{{pendingAmount}}</text>
+          <text class="wb-stat-label">待收款</text>
+        </view>
+        <view class="wb-stat-item gray">
+          <text class="wb-stat-num">¥{{totalAmount}}</text>
+          <text class="wb-stat-label">总金额</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 最近工单 -->
     <view class="card" wx:if="{{recentOrders.length > 0}}">
       <view class="flex-between mb-20">

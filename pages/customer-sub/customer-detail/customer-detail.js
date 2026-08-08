@@ -54,17 +54,17 @@ Page({
   },
 
   goEdit() {
-    wx.navigateTo({ url: `/pages/customer-form/customer-form?id=${this.data.customerId}` })
+    wx.navigateTo({ url: `/pages/customer-sub/customer-form/customer-form?id=${this.data.customerId}` })
   },
 
   goNewOrder() {
     const name = this.data.customer && this.data.customer.name ? encodeURIComponent(this.data.customer.name) : ''
-    wx.navigateTo({ url: `/pages/order-form/order-form?customerName=${name}` })
+    wx.navigateTo({ url: `/pages/order-sub/order-form/order-form?customerName=${name}` })
   },
 
   goOrderDetail(e) {
     const id = e.currentTarget.dataset.id
-    wx.navigateTo({ url: `/pages/order-detail/order-detail?id=${id}` })
+    wx.navigateTo({ url: `/pages/order-sub/order-detail/order-detail?id=${id}` })
   },
 
   goOrderList() {

@@ -225,7 +225,7 @@ Page({
         wx.showToast({ title: '工单创建成功', icon: 'success' })
         subscribe.subscribeOnOrderCreate()
         setTimeout(() => {
-          wx.navigateTo({ url: `/pages/order-detail/order-detail?id=${res.data.id}` })
+          wx.navigateTo({ url: `/pages/order-sub/order-detail/order-detail?id=${res.data.id}` })
         }, 1000)
       }).catch(err => {
         console.error('创建工单失败:', err)

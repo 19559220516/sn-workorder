@@ -79,10 +79,10 @@ Page({
 
   goDetail(e) {
     const id = e.currentTarget.dataset.id
-    wx.navigateTo({ url: `/pages/customer-detail/customer-detail?id=${id}` })
+    wx.navigateTo({ url: `/pages/customer-sub/customer-detail/customer-detail?id=${id}` })
   },
 
   goNewCustomer() {
-    wx.navigateTo({ url: '/pages/customer-form/customer-form' })
+    wx.navigateTo({ url: '/pages/customer-sub/customer-form/customer-form' })
   }
 })

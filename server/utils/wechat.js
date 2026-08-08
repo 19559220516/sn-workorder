@@ -141,7 +141,7 @@ async function notifyOrderCreated(customerName, title, type, priority, createdBy
       thing3: { value: type.substring(0, 20) },
       thing4: { value: priority === 'high' ? '紧急' : priority === 'medium' ? '普通' : '低' },
       thing5: { value: createdBy.substring(0, 20) }
-    }, `pages/order-detail/order-detail?id=${orderId}`)
+    }, `pages/order-sub/order-detail/order-detail?id=${orderId}`)
   }
 }
 
@@ -157,7 +157,7 @@ async function notifyOrderTransfer(title, toUser, fromUser, orderId) {
     thing1: { value: title.substring(0, 20) },
     thing2: { value: fromUser.substring(0, 20) },
     thing3: { value: new Date().toLocaleString('zh-CN').substring(0, 20) }
-  }, `pages/order-detail/order-detail?id=${orderId}`)
+  }, `pages/order-sub/order-detail/order-detail?id=${orderId}`)
 }
 
 // 发送工单状态变更通知
@@ -175,7 +175,7 @@ async function notifyOrderStatusChange(title, newStatus, targetUser, orderId, ch
     phrase2: { value: statusMap[newStatus] || newStatus },
     thing3: { value: changedBy.substring(0, 20) },
     time4: { value: new Date().toLocaleString('zh-CN').substring(0, 20) }
-  }, `pages/order-detail/order-detail?id=${orderId}`)
+  }, `pages/order-sub/order-detail/order-detail?id=${orderId}`)
 }
 
 module.exports = {

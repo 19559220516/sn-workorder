@@ -146,7 +146,7 @@ Page({
     }
 
     if (orderId) {
-      wx.navigateTo({ url: `/pages/order-detail/order-detail?id=${orderId}` })
+      wx.navigateTo({ url: `/pages/order-sub/order-detail/order-detail?id=${orderId}` })
     }
   },
 

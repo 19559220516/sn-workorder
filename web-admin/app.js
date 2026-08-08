@@ -338,6 +338,111 @@ window.toggleSidebar = function() {
 // 预声明确保维护商渲染函数在 routes 创建时可用（实际实现在文件末尾维护商管理区块）
 function renderVendors() {}
 
+function renderAccount() {
+  const username = getAdminUser()
+  const lastLogin = getLastLogin()
+
+  $('#contentArea').innerHTML = `
+    <div class="account-page">
+      <div class="account-tabs" style="margin-top:0">
+        <button class="account-tab active" onclick="switchAccountTab('info')">账户信息</button>
+        <button class="account-tab" onclick="switchAccountTab('security')">安全设置</button>
+        <button class="account-tab" onclick="switchAccountTab('session')">会话管理</button>
+      </div>
+
+      <!-- 标签1：账户信息 -->
+      <div class="account-panel" id="accountPanelInfo" style="display:block">
+        <div class="account-card-row">
+          <div class="account-card">
+            <div class="account-card-header">
+              <span class="account-card-icon">👤</span>
+              <span class="account-card-title">用户基本信息</span>
+            </div>
+            <div class="account-profile">
+              <div class="account-avatar-lg">AD</div>
+              <div class="account-meta">
+                <div class="account-meta-row">
+                  <span class="account-meta-label">用户名</span>
+                  <span class="account-meta-value" id="accDispUser">${esc(username)}</span>
+                </div>
+                <div class="account-meta-row">
+                  <span class="account-meta-label">角色</span>
+                  <span class="account-badge">用户</span>
+                </div>
+                <div class="account-meta-row">
+                  <span class="account-meta-label">最后登录</span>
+                  <span class="account-meta-value text-muted">${lastLogin ? formatDate(lastLogin) : '首次登录'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="account-card">
+          <div class="account-card-header">
+            <span class="account-card-icon">✏️</span>
+            <span class="account-card-title">修改用户名</span>
+          </div>
+          <div class="account-form">
+            <div class="account-form-group">
+              <label class="account-form-label">新用户名</label>
+              <input type="text" id="accNewUser" class="account-form-input" placeholder="请输入新的用户名（至少2个字符）" value="${esc(username)}">
+            </div>
+            <div class="account-form-group">
+              <label class="account-form-label">当前密码 <span class="account-form-tip">输入当前密码以确认身份</span></label>
+              <input type="password" id="accPwdForUser" class="account-form-input" placeholder="请输入当前密码">
+            </div>
+            <div class="account-form-actions">
+              <button class="btn btn-primary account-btn-primary" onclick="changeUsername()">更新用户名</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 标签2：安全设置 -->
+      <div class="account-panel" id="accountPanelSecurity" style="display:none">
+        <div class="account-card">
+          <div class="account-card-header">
+            <span class="account-card-icon">🔐</span>
+            <span class="account-card-title">修改登录密码</span>
+          </div>
+          <div class="account-form">
+            <div class="account-form-group">
+              <label class="account-form-label">旧密码</label>
+              <input type="password" id="accOldPwd" class="account-form-input" placeholder="请输入旧密码">
+            </div>
+            <div class="account-form-group">
+              <label class="account-form-label">新密码</label>
+              <input type="password" id="accNewPwd" class="account-form-input" placeholder="请输入新密码（不少于6位）">
+            </div>
+            <div class="account-form-group">
+              <label class="account-form-label">确认新密码</label>
+              <input type="password" id="accNewPwd2" class="account-form-input" placeholder="请再次输入新密码">
+            </div>
+            <div class="account-form-actions">
+              <button class="btn btn-primary account-btn-primary" onclick="changePassword()">修改密码</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 标签3：会话管理 -->
+      <div class="account-panel" id="accountPanelSession" style="display:none">
+        <div class="account-card">
+          <div class="account-card-header">
+            <span class="account-card-icon">🌐</span>
+            <span class="account-card-title">当前会话</span>
+          </div>
+          <div id="sessionInfoArea" style="padding:8px 0">
+            <div style="text-align:center;padding:32px;color:var(--gray-500)">加载中...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+  loadSessionInfo()
+}
+
 const routes = {
   dashboard: { title: '首页', render: renderDashboard },
   customers: { title: '客户管理', render: renderCustomers },
@@ -346,7 +451,8 @@ const routes = {
   statistics: { title: '数据统计', render: renderStatistics },
   users: { title: '用户管理', render: renderUsers },
   vendors: { title: '维护商管理', render: renderVendors },
-  logs: { title: '操作日志', render: renderLogs }
+  logs: { title: '操作日志', render: renderLogs },
+  account: { title: '账号设置', render: renderAccount }
 }
 
 function navigate() {
@@ -469,6 +575,27 @@ async function renderDashboard() {
             <div class="label">工单总数</div>
             <div class="value">${statsData.total}</div>
             <div class="trend">跟进记录 ${statsData.totalRecords} 条</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin:0 0 8px 2px;font-size:12px;font-weight:600;color:var(--gray-400)">
+          💵 金额汇总
+          <div style="flex:1;height:1px;background:var(--gray-200)"></div>
+        </div>
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card stat-card--done">
+            <div class="label">本月收入</div>
+            <div class="value">¥${(statsData.completedAmount || 0).toLocaleString()}</div>
+            <div class="trend">已完成工单收入</div>
+          </div>
+          <div class="admin-stat-card stat-card--alert">
+            <div class="label">待收款</div>
+            <div class="value">¥${(statsData.pendingAmount || 0).toLocaleString()}</div>
+            <div class="trend">未完成工单金额</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="label">总金额</div>
+            <div class="value">¥${(statsData.totalAmount || 0).toLocaleString()}</div>
+            <div class="trend">全部工单费用汇总</div>
           </div>
         </div>
       </div>
@@ -1552,6 +1679,32 @@ async function renderStatistics() {
           <div class="label">跟进记录</div>
           <div class="value">${data.totalRecords}</div>
           <div class="trend">全部跟进记录</div>
+        </div>
+      </div>
+
+      <!-- 金额汇总 -->
+      <div class="admin-table-card">
+        <div class="admin-table-toolbar">
+          <span class="title">💵 金额汇总</span>
+        </div>
+        <div style="padding:20px 24px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+            <div class="admin-stat-card stat-card--done" style="box-shadow:none;border:1px solid #D1FAE5;background:#F0FDF4">
+              <div class="label">本月收入</div>
+              <div class="value">¥${(data.completedAmount || 0).toLocaleString()}</div>
+              <div class="trend">已完成工单费用</div>
+            </div>
+            <div class="admin-stat-card stat-card--alert" style="box-shadow:none;border:1px solid #FEE2E2;background:#FEF2F2">
+              <div class="label">待收款</div>
+              <div class="value">¥${(data.pendingAmount || 0).toLocaleString()}</div>
+              <div class="trend">待处理+处理中工单费用</div>
+            </div>
+            <div class="admin-stat-card" style="box-shadow:none;border:1px solid #DBEAFE;background:#EFF6FF">
+              <div class="label">总金额</div>
+              <div class="value">¥${(data.totalAmount || 0).toLocaleString()}</div>
+              <div class="trend">全部工单费用汇总</div>
+            </div>
+          </div>
         </div>
       </div>
 

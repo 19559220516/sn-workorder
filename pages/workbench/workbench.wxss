@@ -212,6 +212,10 @@
 .wb-stat-num {
   font-size: 48rpx;
   font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .wb-stat-item.warning .wb-stat-num { color: var(--warning); }

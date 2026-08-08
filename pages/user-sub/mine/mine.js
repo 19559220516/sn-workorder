@@ -123,7 +123,7 @@ Page({
   },
 
   goContacts() {
-    wx.navigateTo({ url: '/pages/contacts/contacts' })
+    wx.navigateTo({ url: '/pages/user-sub/contacts/contacts' })
   },
 
   goOrderList(e) {

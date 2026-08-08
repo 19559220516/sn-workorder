@@ -128,10 +128,10 @@ INSERT INTO customers (name, phone, company, address, created_by) VALUES
 ('李四商贸', '13900139002', '李四商贸有限公司', '上海市浦东新区XX路200号', '王主管'),
 ('王五实业', '13700137003', '王五实业集团', '广州市天河区XX路300号', '赵员工');
 
-INSERT INTO orders (customer_id, customer_name, title, description, status, priority, type, created_by, assigned_to) VALUES
-(1, '张三科技', '设备维修-打印机卡纸', '打印机频繁卡纸，需要上门检修', 'pending', 'high', '维修', '赵员工', '赵员工'),
-(2, '李四商贸', '网络故障排查', '公司内部网络不稳定，经常断线', 'processing', 'medium', '维修', '赵员工', '赵员工'),
-(3, '王五实业', '软件安装咨询', '需要安装办公软件并配置邮箱', 'completed', 'low', '咨询', '李员工', '李员工');
+INSERT INTO orders (customer_id, customer_name, title, description, status, priority, type, created_by, assigned_to, cost) VALUES
+(1, '张三科技', '设备维修-打印机卡纸', '打印机频繁卡纸，需要上门检修', 'pending', 'high', '维修', '赵员工', '赵员工', 1500.00),
+(2, '李四商贸', '网络故障排查', '公司内部网络不稳定，经常断线', 'processing', 'medium', '维修', '赵员工', '赵员工', 800.00),
+(3, '王五实业', '软件安装咨询', '需要安装办公软件并配置邮箱', 'completed', 'low', '咨询', '李员工', '李员工', 300.00);
 
 INSERT INTO order_records (order_id, content, created_by) VALUES
 (2, '已初步排查，疑似交换机故障', '赵员工'),

@@ -235,12 +235,12 @@ Page({
   },
 
   goEdit() {
-    wx.navigateTo({ url: `/pages/order-form/order-form?id=${this.data.orderId}` })
+    wx.navigateTo({ url: `/pages/order-sub/order-form/order-form?id=${this.data.orderId}` })
   },
 
   goCustomerDetail() {
     if (this.data.order.customer_id) {
-      wx.navigateTo({ url: `/pages/customer-detail/customer-detail?id=${this.data.order.customer_id}` })
+      wx.navigateTo({ url: `/pages/customer-sub/customer-detail/customer-detail?id=${this.data.order.customer_id}` })
     }
   },
 

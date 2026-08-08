@@ -70,6 +70,19 @@ router.get('/dashboard', async (req, res) => {
       params
     )
 
+    // 已完成工单金额
+    const [completedAmountRows] = await pool.query(
+      `SELECT COALESCE(SUM(cost), 0) AS completedAmount FROM orders ${finalCondition || 'WHERE 1=1'} AND status = 'completed'`,
+      finalCondition ? params : []
+    )
+
+    // 待处理+处理中工单金额（待收款）
+    const queryParams = finalCondition ? [...params] : []
+    const [pendingAmountRows] = await pool.query(
+      `SELECT COALESCE(SUM(cost), 0) AS pendingAmount FROM orders ${finalCondition || 'WHERE 1=1'} AND status IN ('pending', 'processing')`,
+      queryParams
+    )
+
     // 服务类型分布
     const [typeRows] = await pool.query(
       `SELECT type AS name, COUNT(*) AS count FROM orders ${finalCondition || 'WHERE 1=1'} AND type IS NOT NULL AND type != '' GROUP BY type ORDER BY count DESC`,
@@ -87,6 +100,8 @@ router.get('/dashboard', async (req, res) => {
         monthCompleted: completedRows[0].count,
         totalRecords: recordRows[0].count,
         totalAmount: amountRows[0].totalAmount || 0,
+        completedAmount: completedAmountRows[0].completedAmount || 0,
+        pendingAmount: pendingAmountRows[0].pendingAmount || 0,
         typeDistribution: typeRows
       }
     })

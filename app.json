@@ -3,16 +3,46 @@
     "pages/login/login",
     "pages/workbench/workbench",
     "pages/customer-list/customer-list",
-    "pages/customer-form/customer-form",
-    "pages/customer-detail/customer-detail",
     "pages/order-list/order-list",
-    "pages/order-form/order-form",
-    "pages/order-detail/order-detail",
     "pages/statistics/statistics",
-    "pages/messages/messages",
-    "pages/mine/mine",
-    "pages/contacts/contacts"
+    "pages/messages/messages"
   ],
+  "subPackages": [
+    {
+      "root": "pages/order-sub",
+      "name": "order-sub",
+      "pages": [
+        "order-form/order-form",
+        "order-detail/order-detail"
+      ]
+    },
+    {
+      "root": "pages/customer-sub",
+      "name": "customer-sub",
+      "pages": [
+        "customer-form/customer-form",
+        "customer-detail/customer-detail"
+      ]
+    },
+    {
+      "root": "pages/user-sub",
+      "name": "user-sub",
+      "pages": [
+        "mine/mine",
+        "contacts/contacts"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/workbench/workbench": {
+      "network": "all",
+      "packages": ["order-sub"]
+    },
+    "pages/customer-list/customer-list": {
+      "network": "all",
+      "packages": ["customer-sub"]
+    }
+  },
   "window": {
     "navigationBarTextStyle": "black",
     "navigationStyle": "custom"

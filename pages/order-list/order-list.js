@@ -119,11 +119,11 @@ Page({
 
   goDetail(e) {
     const id = e.currentTarget.dataset.id
-    wx.navigateTo({ url: `/pages/order-detail/order-detail?id=${id}` })
+    wx.navigateTo({ url: `/pages/order-sub/order-detail/order-detail?id=${id}` })
   },
 
   goNewOrder() {
-    wx.navigateTo({ url: '/pages/order-form/order-form' })
+    wx.navigateTo({ url: '/pages/order-sub/order-form/order-form' })
   },
 
   doExport() {

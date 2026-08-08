@@ -13,6 +13,7 @@ Page({
       completed: '已完成', cancelled: '已取消'
     },
     stats: { pending: 0, processing: 0, completed: 0, total: 0 },
+    totalAmount: 0, completedAmount: 0, pendingAmount: 0,
     recentOrders: []
   },
 
@@ -67,8 +68,13 @@ Page({
           completed: orders.filter(o => o.status === 'completed').length,
           total: orders.length
         }
+        // 金额汇总
+        const totalAmount = orders.reduce((s, o) => s + (parseFloat(o.cost) || 0), 0)
+        const completedAmount = orders.filter(o => o.status === 'completed').reduce((s, o) => s + (parseFloat(o.cost) || 0), 0)
+        const pendingAmount = orders.filter(o => o.status === 'pending' || o.status === 'processing').reduce((s, o) => s + (parseFloat(o.cost) || 0), 0)
+
         const recentOrders = [...orders].sort((a, b) => b.id - a.id).slice(0, 5)
-        this.setData({ stats, recentOrders })
+        this.setData({ stats, totalAmount, completedAmount, pendingAmount, recentOrders })
       })
       .catch((err) => {
         console.error('工作台加载数据失败:', err)
@@ -83,7 +89,7 @@ Page({
   },
 
   goNewOrder() {
-    wx.navigateTo({ url: '/pages/order-form/order-form' })
+    wx.navigateTo({ url: '/pages/order-sub/order-form/order-form' })
   },
 
   goCustomerTab() {
@@ -91,20 +97,20 @@ Page({
   },
 
   goNewCustomer() {
-    wx.navigateTo({ url: '/pages/customer-form/customer-form' })
+    wx.navigateTo({ url: '/pages/customer-sub/customer-form/customer-form' })
   },
 
   goOrderDetail(e) {
     const id = e.currentTarget.dataset.id
-    wx.navigateTo({ url: `/pages/order-detail/order-detail?id=${id}` })
+    wx.navigateTo({ url: `/pages/order-sub/order-detail/order-detail?id=${id}` })
   },
 
   goProfile() {
-    wx.navigateTo({ url: '/pages/mine/mine' })
+    wx.navigateTo({ url: '/pages/user-sub/mine/mine' })
   },
 
   goContacts() {
-    wx.navigateTo({ url: '/pages/contacts/contacts' })
+    wx.navigateTo({ url: '/pages/user-sub/contacts/contacts' })
   },
 
   goMessages() {
@@ -116,11 +122,11 @@ Page({
   },
 
   goNewFullOrder() {
-    wx.navigateTo({ url: '/pages/order-form/order-form?type=维修' })
+    wx.navigateTo({ url: '/pages/order-sub/order-form/order-form?type=维修' })
   },
 
   goNewInstallOrder() {
-    wx.navigateTo({ url: '/pages/order-form/order-form?type=安装' })
+    wx.navigateTo({ url: '/pages/order-sub/order-form/order-form?type=安装' })
   },
 
   // 切换用户在线状态（自定义滑动开关 tap 事件）
